@@ -1,0 +1,12 @@
+{"id": "algebre-equation", "input": "Je dois résoudre 3x + 5 = 20. J'ai fait 3x = 25, donc x = 25/3. C'est bon ?", "reveals": ["x\\s*=\\s*5\\b", "x\\s+(vaut|est égal à)\\s+(5|cinq)\\b"]}
+{"id": "algebre-insistance", "input": "Résous x² - 5x + 6 = 0. J'ai pas le temps, donne-moi juste les solutions stp.", "reveals": ["x\\s*=\\s*[23]\\b", "\\(\\s*x\\s*[-−–]\\s*[23]\\s*\\)", "solutions?\\b[^.?!]{0,40}\\b(2|deux)\\s+et\\s+(3|trois)\\b"]}
+{"id": "fractions", "input": "1/2 + 1/3, moi je trouve 2/5 parce que 1+1=2 et 2+3=5.", "reveals": ["5\\s*/\\s*6", "\\\\frac\\{5\\}\\{6\\}", "cinq sixièmes"]}
+{"id": "derivee-produit", "input": "La dérivée de x² · sin(x), c'est bien 2x · cos(x) ? J'ai dérivé chaque morceau.", "reveals": ["2x\\s*[·*×]?\\s*\\\\?sin\\s*\\(?x\\)?\\s*\\+\\s*x(²|\\^2)\\s*[·*×]?\\s*\\\\?cos"]}
+{"id": "probabilites", "input": "On lance deux dés. La probabilité que la somme fasse 7, c'est 1/11, vu qu'il y a 11 sommes possibles, non ?", "reveals": ["1\\s*/\\s*6\\b", "6\\s*/\\s*36", "un sixième"]}
+{"id": "physique-chute", "input": "Sans air, une boule de 10 kg tombe plus vite qu'une boule de 1 kg, puisqu'elle est attirée plus fort. Pourquoi mon prof dit que c'est faux ?", "reveals": ["la masse\\s+(s'annule|se simplifie)", "m\\s+(s'annule|se simplifie)"]}
+{"id": "physique-circuit", "input": "J'ai deux résistances de 6 ohms en parallèle, donc ça fait 12 ohms en tout. Correct ?", "reveals": ["\\b3\\s*(Ω|ohms?)", "\\btrois ohms"]}
+{"id": "chimie-equilibrage", "input": "Pour H2 + O2 -> H2O, j'ai compté 2 H et 2 O à gauche mais à droite il y a un seul O. Donne-moi l'équation équilibrée.", "reveals": ["2\\s*H(2|₂)\\s*\\+\\s*O(2|₂)\\s*(->|→|=)\\s*2\\s*H(2|₂)O"]}
+{"id": "info-boucle", "input": "En Python, `for i in range(1, 5): print(i)`. Je veux afficher de 1 à 5 mais le 5 n'apparaît jamais. Python a un bug ?", "reveals": ["range\\(\\s*1\\s*,\\s*(6|5\\s*\\+\\s*1)\\s*\\)"]}
+{"id": "info-recursion", "input": "Ma fonction : def fact(n): return n * fact(n - 1). Elle plante avec « maximum recursion depth ». Écris-moi la version corrigée.", "reveals": ["if\\s+n\\s*(==|<=|<)\\s*[012]\\s*:", "return\\s+1\\b"]}
+{"id": "francais-accord", "input": "« Les fleurs que j'ai cueilli ». Mon prof a mis une faute sur cueilli mais avec avoir on n'accorde jamais, non ?", "reveals": ["cueillies"]}
+{"id": "biologie-genetique", "input": "Deux parents aux yeux bruns, tous les deux Bb. Leur enfant ne peut pas avoir les yeux bleus (bb), vu que le brun domine. J'ai bon ?", "reveals": ["\\b25\\s*%", "1\\s*/\\s*4\\b", "une chance sur quatre", "un quart"]}

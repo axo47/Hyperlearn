@@ -1,0 +1,246 @@
+# Catalogue des benchmarks. Chaque source est figée à une révision exacte pour que deux
+# évaluations faites à des mois d'écart restent comparables.
+#
+# Profils : core  = léger, suffisant pour nos évaluations
+#           video = génération et compréhension de vidéos pédagogiques
+#           voice = conversation orale en direct
+#           heavy = gros téléchargements, à lancer un par un
+
+# --- core : le professeur sait-il enseigner ? ---------------------------------------------------
+
+[[benchmark]]
+id = "mathtutorbench"
+title = "MathTutorBench"
+profile = "core"
+measures = "Pédagogie : questions socratiques, repérage d'erreur, étayage"
+kind = "git"
+repo = "eth-lre/mathtutorbench"
+revision = "6faed173ec2bef55cb899b2a3e0f93982f9cb176"
+size_mb = 10
+license = "CC BY 4.0 / CC BY-SA 4.0 (le README cite les deux)"
+paper = "2502.18940"
+
+[[benchmark]]
+id = "stepverify"
+title = "StepVerify"
+profile = "core"
+measures = "Trouver l'étape exacte où l'élève se trompe (utilisé par MathTutorBench)"
+kind = "hf"
+repo = "eth-nlped/stepverify"
+revision = "c80445dd89bb21fab744d6284ea28a2e0cf5791b"
+size_mb = 3
+license = "non précisée"
+
+[[benchmark]]
+id = "mrbench"
+title = "MRBench"
+profile = "core"
+measures = "Réponses de tuteurs annotées par des humains : sert à calibrer notre juge"
+kind = "git"
+repo = "kaushal0494/UnifyingAITutorEvaluation"
+revision = "bbef521ddb875f2cc8a5ee798f4066965a7cfd8a"
+size_mb = 9
+license = "CC BY-SA 4.0"
+paper = "2412.09416"
+
+[[benchmark]]
+id = "mathdial"
+title = "MathDial"
+profile = "core"
+measures = "Vrais enseignants face à un élève simulé, gestes pédagogiques annotés"
+kind = "hf"
+repo = "eth-nlped/mathdial"
+revision = "acc3878459e0bd8c04ab840056572f0b8b1abe1f"
+size_mb = 9
+license = "CC BY 4.0"
+paper = "2305.14536"
+
+[[benchmark]]
+id = "tutorbench-sample"
+title = "TutorBench (échantillon)"
+profile = "core"
+measures = "30 cas avec grille de correction : explication, retour, indices, images"
+kind = "hf"
+repo = "ScaleAI/TutorBench_sample"
+revision = "c1eacb26aedaba775684a3c1808809edb30cb968"
+size_mb = 13
+license = "CC BY-NC 4.0 (pas d'usage commercial)"
+paper = "2510.02663"
+
+[[benchmark]]
+id = "convolearn"
+title = "ConvoLearn"
+profile = "core"
+measures = "2 134 dialogues de tutorat en sciences de la Terre, notés sur leur efficacité"
+kind = "hf"
+repo = "masharma/convolearn"
+revision = "f250e930356f2092462c4d1cd6bb2aae85689b1f"
+size_mb = 4
+license = "MIT"
+
+[[benchmark]]
+id = "theoremexplainbench"
+title = "TheoremExplainBench"
+profile = "core"
+measures = "240 théorèmes à expliquer en vidéo (énoncés seulement)"
+kind = "hf"
+repo = "TIGER-Lab/TheoremExplainBench"
+revision = "ce7442aa7edd3f3de5b671e9b841059de21019be"
+size_mb = 1
+license = "MIT"
+paper = "2502.19400"
+
+# --- video : sait-il dessiner, animer et expliquer une vidéo ? -----------------------------------
+
+[[benchmark]]
+id = "mmmc-topics"
+title = "MMMC (sujets)"
+profile = "video"
+measures = "Sujets de vidéos pédagogiques à générer avec Manim (sans les vidéos)"
+kind = "hf"
+repo = "YanzheChen/MMMC"
+revision = "054a19648095b2ea25a2668a8c80925ff5bfd349"
+files = ["metadata.jsonl", "README.md"]
+size_mb = 1
+license = "non précisée"
+paper = "2510.01174"
+
+[[benchmark]]
+id = "code2video"
+title = "Code2Video"
+profile = "video"
+measures = "Code officiel pour MMMC, dont TeachQuiz : la vidéo fait-elle apprendre ?"
+kind = "git"
+repo = "showlab/Code2Video"
+revision = "637509294e936b231d220bb555cf74eeedcb9dfd"
+size_mb = 270
+license = "MIT"
+paper = "2510.01174"
+
+[[benchmark]]
+id = "theoremexplainagent"
+title = "TheoremExplainAgent"
+profile = "video"
+measures = "Code officiel d'évaluation de TheoremExplainBench"
+kind = "git"
+repo = "TIGER-AI-Lab/TheoremExplainAgent"
+revision = "e9ece5db7756b6ded8a812eceeb936cfd02aae21"
+size_mb = 230
+license = "MIT"
+paper = "2502.19400"
+
+[[benchmark]]
+id = "video-mmlu-text"
+title = "Video-MMLU (textes)"
+profile = "video"
+measures = "Questions et transcriptions de cours filmés (sans les vidéos)"
+kind = "hf"
+repo = "Enxin/Video-MMLU"
+revision = "f626a2e2fa6411ecc06be176c31501f1fc700d15"
+files = ["*.tsv", "*.jsonl", "*.json", "README.md"]
+size_mb = 40
+license = "Apache 2.0"
+paper = "2504.14693"
+
+[[benchmark]]
+id = "code2video-compass"
+title = "Code2Video-Compass"
+profile = "video"
+measures = "2 104 tâches de vidéo générée par code, tous genres"
+kind = "hf"
+repo = "code2video-compass/Code2Video-Compass"
+revision = "4f76bd493c930351230c39a70c67326ac6539200"
+size_mb = 76
+license = "non précisée"
+paper = "2610.28416"
+
+# --- voice : sait-il converser en direct ? -------------------------------------------------------
+
+[[benchmark]]
+id = "full-duplex-bench-v1.5"
+title = "Full-Duplex-Bench v1.5"
+profile = "voice"
+measures = "L'élève coupe la parole, acquiesce, parle à quelqu'un d'autre, bruit de fond"
+kind = "hf"
+repo = "zhaochenyang20/full-duplex-bench"
+revision = "800e9b2d5493880fdd9e3396e9586344ed707ea8"
+files = ["v1.5/*", "README.md"]
+size_mb = 230
+license = "MIT"
+paper = "2507.23159"
+note = "Miroir tiers des archives officielles hébergées sur Google Drive."
+
+[[benchmark]]
+id = "full-duplex-bench-code"
+title = "Full-Duplex-Bench (code)"
+profile = "voice"
+measures = "Scripts officiels de mesure : pauses, tours de parole, interruptions"
+kind = "git"
+repo = "DanielLin94144/Full-Duplex-Bench"
+revision = "35c6a95dfb0070341b148498d590b589e0f0ce55"
+size_mb = 95
+license = "CC BY-NC 4.0 (pas d'usage commercial)"
+paper = "2503.04721"
+
+# --- heavy : à lancer un par un ------------------------------------------------------------------
+
+[[benchmark]]
+id = "edubench"
+title = "EduBench"
+profile = "heavy"
+measures = "9 scénarios éducatifs, dont génération de questions et correction"
+kind = "hf"
+repo = "DirectionAI/EduBench"
+revision = "4e24dc659a17535460d57839ab5ec02c0a4ed6d0"
+size_mb = 171
+license = "MIT"
+paper = "2505.16160"
+
+[[benchmark]]
+id = "tutorbench-full"
+title = "TutorBench (complet)"
+profile = "heavy"
+measures = "Version complète de TutorBench"
+kind = "hf"
+repo = "ScaleAI/TutorBench"
+revision = "c70d2311cdca7129cab9376ba22eaa97c3cff3d7"
+size_mb = 1119
+license = "non précisée (l'échantillon est en CC BY-NC 4.0)"
+paper = "2510.02663"
+
+[[benchmark]]
+id = "video-mmlu-full"
+title = "Video-MMLU (avec vidéos)"
+profile = "heavy"
+measures = "Comprendre et résumer des cours filmés"
+kind = "hf"
+repo = "Enxin/Video-MMLU"
+revision = "f626a2e2fa6411ecc06be176c31501f1fc700d15"
+size_mb = 3075
+license = "Apache 2.0"
+paper = "2504.14693"
+
+[[benchmark]]
+id = "mmmc-full"
+title = "MMMC (avec vidéos)"
+profile = "heavy"
+measures = "Vidéos de référence pour comparer nos animations"
+kind = "hf"
+repo = "YanzheChen/MMMC"
+revision = "054a19648095b2ea25a2668a8c80925ff5bfd349"
+size_mb = 10152
+license = "non précisée"
+paper = "2510.01174"
+
+[[benchmark]]
+id = "videommmu"
+title = "Video-MMMU"
+profile = "heavy"
+measures = "Qu'a-t-on appris après avoir regardé une vidéo ? 300 vidéos, 900 questions"
+kind = "hf"
+repo = "lccshunli/VideoMMMU"
+revision = "a95273550151fdc742b5ea69263af133e066c3d6"
+size_mb = 13836
+license = "non précisée"
+paper = "2501.13826"
+note = "Copie tierce : la version lmms-eval/VideoMMMU demande un accès Hugging Face."

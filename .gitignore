@@ -6,6 +6,23 @@ dist/
 *.tsbuildinfo
 
 # Secrets (on garde l'exemple)
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Données téléchargées : jamais versionnées (taille + licences)
+benchmarks/data/
+papers/pdf/
+
+# Résultats d'évaluation (peuvent contenir des données sous licence)
+logs/
+reports/
+
+# Secrets
 .env
 .env.*
 !.env.example
@@ -18,3 +35,4 @@ dist/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+.DS_Store

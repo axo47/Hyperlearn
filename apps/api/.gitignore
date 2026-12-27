@@ -1,0 +1,3 @@
+# Editors and file managers make copies of .env under other names, and those hold secrets too.
+*.env*
+!.env.example

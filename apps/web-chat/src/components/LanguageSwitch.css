@@ -1,0 +1,25 @@
+.LanguageSwitch {
+  display: flex;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.LanguageSwitch button {
+  padding: 0.25rem 0.7rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* A stroke of highlighter, as on the conversation being shown. */
+.LanguageSwitch button[aria-pressed="true"] {
+  border-radius: 4px 11px 5px 9px;
+  background: var(--marker);
+  color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .LanguageSwitch button {
+    padding-block: 0.5rem;
+  }
+}

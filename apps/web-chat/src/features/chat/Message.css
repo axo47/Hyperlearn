@@ -1,0 +1,58 @@
+.Message {
+  /* Keeps the hidden author inside the part that scrolls. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.Message-student {
+  align-items: flex-end;
+}
+
+.Message-text {
+  max-width: 100%;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.Message-student .Message-text {
+  max-width: 85%;
+  padding: 0.6rem 1rem;
+  border-radius: 20px;
+  background: var(--bubble);
+}
+
+/* It keeps its place while invisible, so that nothing moves when it appears. */
+.Message-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  opacity: 0;
+  transition:
+    background-color 120ms,
+    opacity 120ms;
+}
+
+.Message-tutor .Message-copy {
+  /* Lines the icon up with the text. */
+  margin-left: -0.5rem;
+}
+
+.Message:hover .Message-copy,
+.Message-copy:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .Message-copy {
+    opacity: 1;
+  }
+}

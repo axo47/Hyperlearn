@@ -1,0 +1,163 @@
+# Source unique de la bibliographie. `hyperlearn papers list` / `download`.
+# Titres vérifiés sur arXiv, Crossref ou doi.org.
+
+[[paper]]
+title = "Generative AI without guardrails can harm learning: Evidence from high school mathematics"
+authors = "Bastani et al."
+year = 2025
+doi = "10.1073/pnas.2422633122"
+theme = "Pourquoi"
+
+[[paper]]
+title = "AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting"
+authors = "Kestin et al."
+year = 2025
+doi = "10.1038/s41598-025-97652-6"
+theme = "Pourquoi"
+
+[[paper]]
+title = "Test-Enhanced Learning"
+authors = "Roediger, Karpicke"
+year = 2006
+doi = "10.1111/j.1467-9280.2006.01693.x"
+theme = "Pourquoi"
+
+[[paper]]
+title = "The ICAP Framework: Linking Cognitive Engagement to Active Learning Outcomes"
+authors = "Chi, Wylie"
+year = 2014
+doi = "10.1080/00461520.2014.965823"
+theme = "Pourquoi"
+
+[[paper]]
+title = "The Relative Effectiveness of Human Tutoring, Intelligent Tutoring Systems, and Other Tutoring Systems"
+authors = "VanLehn"
+year = 2011
+doi = "10.1080/00461520.2011.611369"
+theme = "Pourquoi"
+
+[[paper]]
+title = "VoCa: Designing Speech-Canvas Interaction for Voice-Based Conversational Agents"
+authors = "Ge et al."
+year = 2026
+arxiv = "2610.04706"
+theme = "Dessiner en parlant"
+
+[[paper]]
+title = "Speech-Synchronized Whiteboard Generation via VLM-Driven Structured Drawing Representations"
+authors = "Prasad, Mahapatra"
+year = 2026
+arxiv = "2603.25870"
+theme = "Dessiner en parlant"
+
+[[paper]]
+title = "Interactive Sketchpad: A Multimodal Tutoring System for Collaborative, Visual Problem-Solving"
+authors = "Chen et al."
+year = 2025
+arxiv = "2503.16434"
+theme = "Dessiner en parlant"
+
+[[paper]]
+title = "Proactive Agentic Whiteboards: Enhancing Diagrammatic Learning"
+authors = "Ellawela et al."
+year = 2025
+arxiv = "2512.01234"
+theme = "Dessiner en parlant"
+
+[[paper]]
+title = "Code2Video: A Code-centric Paradigm for Educational Video Generation"
+authors = "Chen et al."
+year = 2025
+arxiv = "2510.01174"
+theme = "Animer"
+
+[[paper]]
+title = "TheoremExplainAgent: Towards Video-based Multimodal Explanations for LLM Theorem Understanding"
+authors = "Ku et al."
+year = 2025
+arxiv = "2502.19400"
+theme = "Animer"
+
+[[paper]]
+title = "ManimCode: Learning Visual Self-Correction for Educational Animation"
+authors = "Liang et al."
+year = 2026
+arxiv = "2611.08294"
+theme = "Animer"
+
+[[paper]]
+title = "See Before You Code: Learning Visual Priors and Spatial Grounding for Educational Animation Generation"
+authors = "Li et al."
+year = 2026
+arxiv = "2605.15585"
+theme = "Animer"
+
+[[paper]]
+title = "Discerning minds or generic tutors? Evaluating instructional guidance capabilities in Socratic LLMs"
+authors = "Liu et al."
+year = 2025
+arxiv = "2508.06583"
+theme = "Poser des questions"
+
+[[paper]]
+title = "Mitigating Scaffolding Collapse in Socratic Tutors via Representation Alignment"
+authors = "Shao et al."
+year = 2026
+arxiv = "2607.19371"
+theme = "Poser des questions"
+
+[[paper]]
+title = "Do LLM Tutors Actually Teach? A Process-Centered Synthesis of the Tutoring Loop"
+authors = "Adak et al."
+year = 2026
+arxiv = "2610.15692"
+theme = "Poser des questions"
+
+[[paper]]
+title = "LearnLM: Improving Gemini for Learning"
+authors = "LearnLM Team"
+year = 2024
+arxiv = "2412.16429"
+theme = "Poser des questions"
+
+[[paper]]
+title = "MathTutorBench: A Benchmark for Measuring Open-ended Pedagogical Capabilities of LLM Tutors"
+authors = "Macina et al."
+year = 2025
+arxiv = "2502.18940"
+theme = "Évaluer"
+
+[[paper]]
+title = "Unifying AI Tutor Evaluation: An Evaluation Taxonomy for Pedagogical Ability Assessment of LLM-Powered AI Tutors"
+authors = "Maurya et al."
+year = 2024
+arxiv = "2412.09416"
+theme = "Évaluer"
+
+[[paper]]
+title = "TutorBench: A Benchmark To Assess Tutoring Capabilities Of Large Language Models"
+authors = "Srinivasa et al."
+year = 2025
+arxiv = "2510.02663"
+theme = "Évaluer"
+
+[[paper]]
+title = "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+authors = "Zheng et al."
+year = 2023
+arxiv = "2306.05685"
+theme = "Évaluer"
+
+[[paper]]
+title = "Full-Duplex-Bench v1.5: Evaluating Overlap Handling for Full-Duplex Speech Models"
+authors = "Lin et al."
+year = 2025
+arxiv = "2507.23159"
+theme = "Évaluer"
+
+[[paper]]
+title = "Video-MMMU: Evaluating Knowledge Acquisition from Multi-Discipline Professional Videos"
+authors = "Hu et al."
+year = 2025
+arxiv = "2501.13826"
+theme = "Évaluer"

@@ -1,0 +1,48 @@
+name: easylearn
+
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  # The log repeats the addresses visitors request, so without a limit they could fill the disk.
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  api:
+    <<: *hardening
+    build: .
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_PASSWORD: ${MONGODB_PASSWORD:?set it in .env}
+      # Optional.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+    # 127.0.0.1 keeps it off the network. Without it, Docker opens the port to other machines.
+    ports: ["127.0.0.1:8000:8000"]
+    mem_limit: 512m
+    depends_on: [mongo]
+
+  mongo:
+    <<: *hardening
+    image: mongo:8.0.40-noble@sha256:6fe1fa3359df93c70add59458a3b799dfb9bed3354909ce77d8026227986248e
+    user: mongodb
+    # By default the cache takes about half of the memory.
+    # No scripting: we never send JavaScript inside a query, so an attacker must not be able to.
+    command: ["--wiredTigerCacheSizeGB", "0.5", "--noscripting"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_ROOT_PASSWORD:?set it in .env}
+      # Read by create-app-user.js.
+      MONGODB_PASSWORD: ${MONGODB_PASSWORD:?set it in .env}
+    ports: ["127.0.0.1:27017:27017"]
+    mem_limit: 2g
+    volumes:
+      - mongo-data:/data/db
+      - ./docker/create-app-user.js:/docker-entrypoint-initdb.d/create-app-user.js:ro
+    # Unused, but the image declares it as a volume: without this, each new container leaves one.
+    tmpfs: /data/configdb
+
+volumes:
+  mongo-data:

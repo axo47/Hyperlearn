@@ -1,0 +1,45 @@
+.AccountMenu {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border-color: transparent;
+  background: transparent;
+  text-align: left;
+}
+
+.AccountMenu > svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.AccountMenu-letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--action);
+  color: var(--on-action);
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.AccountMenu-name {
+  flex: 1;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.AccountMenu-email {
+  margin-bottom: 0.3rem;
+  padding: 0.35rem 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}

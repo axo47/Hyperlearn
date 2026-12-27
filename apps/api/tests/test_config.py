@@ -48,3 +48,31 @@ def test_env_file_is_read_and_environment_wins(
 
     monkeypatch.setenv("MONGODB_URI", "mongodb://from-environment")
     assert Settings().mongodb_uri == "mongodb://from-environment"
+
+
+@pytest.mark.parametrize(
+    ("name", "value", "message"),
+    [
+        ("GOOGLE_CLIENT_ID", "fake-client-id", "GOOGLE_CLIENT_SECRET"),
+        ("GOOGLE_CLIENT_SECRET", "fake-client-secret", "GOOGLE_CLIENT_ID"),
+        ("PUBLIC_URL", "https://example.com/", "public_url"),
+    ],
+)
+def test_unusable_google_settings_are_refused_without_showing_them(
+    name: str, value: str, message: str, valid_settings: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv(name, value)
+    with pytest.raises(ValidationError, match=message) as caught:
+        Settings()
+    assert value not in str(caught.value)
+
+
+def test_empty_google_settings_are_not_set(
+    valid_settings: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for name in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "PUBLIC_URL"):
+        monkeypatch.setenv(name, "")
+    settings = Settings()
+    assert settings.google_client_id is None
+    assert settings.google_client_secret is None
+    assert settings.public_url == "http://localhost:5174"

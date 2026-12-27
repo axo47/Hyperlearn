@@ -6,6 +6,8 @@ from pydantic import SecretStr
 from app.services.passwords import hash_password, verify_password
 from app.services.sessions import Sessions, stamp_password
 
+NAME_MAX_LENGTH = 80
+
 
 @dataclass(frozen=True)
 class User:
@@ -26,6 +28,16 @@ class Credentials:
 class SignedIn:
     user: User
     token: str
+
+
+@dataclass(frozen=True)
+class GoogleProfile:
+    # Google's own identifier. Unlike the email, it never changes.
+    id: str
+    # Google checked that it belongs to the student.
+    email: str
+    # Empty when Google gives none.
+    name: str
 
 
 class EmailTakenError(Exception):
@@ -52,6 +64,12 @@ class UserStore(Protocol):
     async def add(self, name: str, email: str, password_hash: str) -> User:
         """Raise `EmailTakenError` if the email is already used."""
         ...
+
+    async def add_google(self, name: str, email: str, google_id: str) -> User:
+        """Raise `EmailTakenError` if the email or the Google account is already used."""
+        ...
+
+    async def find_by_google_id(self, google_id: str) -> User | None: ...
 
     async def find_credentials(self, email: str) -> Credentials | None: ...
 
@@ -84,6 +102,25 @@ class Accounts:
         if credentials is None or not is_right:
             raise WrongCredentialsError
         return await self._start_session(credentials)
+
+    async def sign_in_with_google(self, profile: GoogleProfile) -> SignedIn:
+        """Create the account at the first visit.
+
+        Raise `EmailTakenError` if another account has this email. The two are never joined: we do
+        not confirm emails, so that account may belong to someone who is not this student.
+        """
+        user = await self._users.find_by_google_id(profile.id)
+        if user is None:
+            email = _normalize_email(profile.email)
+            name = profile.name.strip()[:NAME_MAX_LENGTH].strip() or email.partition("@")[0]
+            try:
+                user = await self._users.add_google(name, email, profile.id)
+            except EmailTakenError:
+                # Perhaps by this same student, coming back from Google in two tabs at once.
+                user = await self._users.find_by_google_id(profile.id)
+                if user is None:
+                    raise
+        return await self._start_session(Credentials(user, password_hash=None))
 
     async def signed_in_user(self, token: str) -> User | None:
         session = await self._sessions.find(token)

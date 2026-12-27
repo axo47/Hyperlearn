@@ -7,8 +7,11 @@ from pydantic import SecretStr
 from app.services.accounts import (
     Accounts,
     Credentials,
+    EmailTakenError,
+    GoogleProfile,
     NoPasswordError,
     SignedIn,
+    User,
     WrongCredentialsError,
     WrongPasswordError,
 )
@@ -18,6 +21,7 @@ from tests.fakes import FakeSessionStore, FakeUserStore
 PASSWORD = SecretStr("fake-password")
 NEW_PASSWORD = SecretStr("new-fake-password")
 WRONG_PASSWORD = SecretStr("wrong-password")
+GRACE = GoogleProfile("fake-google-id", "Grace@Example.com", "Grace")
 
 
 @pytest.fixture
@@ -55,13 +59,13 @@ def test_right_password_signs_in(accounts: Accounts, ada: SignedIn) -> None:
     [
         ("ada@example.com", WRONG_PASSWORD),
         ("unknown@example.com", PASSWORD),
-        ("no-password@example.com", PASSWORD),
+        ("grace@example.com", PASSWORD),
     ],
 )
 def test_refused_sign_in_does_not_say_why(
-    email: str, password: SecretStr, users: FakeUserStore, accounts: Accounts, ada: SignedIn
+    email: str, password: SecretStr, accounts: Accounts, ada: SignedIn
 ) -> None:
-    users.add_without_password("Grace", "no-password@example.com")
+    asyncio.run(accounts.sign_in_with_google(GRACE))
     with pytest.raises(WrongCredentialsError):
         asyncio.run(accounts.sign_in(email, password))
 
@@ -146,8 +150,44 @@ def test_deletion_needs_the_password(
 
 
 def test_account_without_a_password(users: FakeUserStore, accounts: Accounts) -> None:
-    user = users.add_without_password("Grace", "grace@example.com")
+    user = asyncio.run(accounts.sign_in_with_google(GRACE)).user
     with pytest.raises(NoPasswordError):
         asyncio.run(accounts.change_password(user.id, PASSWORD, NEW_PASSWORD))
     asyncio.run(accounts.delete(user.id, None))
     assert users.credentials == {}
+
+
+def test_google_account_is_found_again_after_its_email_changed(accounts: Accounts) -> None:
+    first = asyncio.run(accounts.sign_in_with_google(GRACE))
+    assert first.user == User(first.user.id, "Grace", "grace@example.com", has_password=False)
+
+    changed = GoogleProfile(GRACE.id, "new@example.com", "Grace H.")
+    second = asyncio.run(accounts.sign_in_with_google(changed))
+    assert asyncio.run(accounts.signed_in_user(second.token)) == first.user
+
+
+def test_google_never_opens_the_account_of_someone_else(
+    session_store: FakeSessionStore, accounts: Accounts, ada: SignedIn
+) -> None:
+    before = dict(session_store.sessions)
+    with pytest.raises(EmailTakenError):
+        profile = GoogleProfile("fake-google-id", "ADA@example.com", "Ada")
+        asyncio.run(accounts.sign_in_with_google(profile))
+    assert session_store.sessions == before
+
+
+def test_two_first_visits_at_once_give_one_account(
+    users: FakeUserStore, accounts: Accounts, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    find = users.find_by_google_id
+
+    async def find_then_be_overtaken(google_id: str) -> User | None:
+        user = await find(google_id)
+        monkeypatch.setattr(users, "find_by_google_id", find)
+        await accounts.sign_in_with_google(GRACE)
+        return user
+
+    monkeypatch.setattr(users, "find_by_google_id", find_then_be_overtaken)
+    late = asyncio.run(accounts.sign_in_with_google(GRACE))
+    assert list(users.credentials) == [late.user.id]
+    assert asyncio.run(accounts.signed_in_user(late.token)) == late.user

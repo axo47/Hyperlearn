@@ -6,7 +6,12 @@ from pydantic import BaseModel, EmailStr, StringConstraints
 from app.deps import get_accounts
 from app.routes.account_schemas import AccountResponse, NewPassword, Password
 from app.routes.session_cookie import SessionToken, clear_session, set_session
-from app.services.accounts import Accounts, EmailTakenError, WrongCredentialsError
+from app.services.accounts import (
+    NAME_MAX_LENGTH,
+    Accounts,
+    EmailTakenError,
+    WrongCredentialsError,
+)
 
 router = APIRouter(
     prefix="/auth",
@@ -18,7 +23,9 @@ router = APIRouter(
 
 
 class RegisterRequest(BaseModel):
-    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+    name: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=NAME_MAX_LENGTH)
+    ]
     email: EmailStr
     password: NewPassword
 

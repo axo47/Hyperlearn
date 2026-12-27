@@ -6,7 +6,7 @@ The web API of EasyLearn. It needs [uv](https://docs.astral.sh/uv/) 0.9.17 or la
 
 ```bash
 uv sync --locked
-cp .env.example .env    # then fill in every empty value
+cp .env.example .env    # then fill in every empty value, except the optional ones
 docker compose up -d mongo
 uv run fastapi dev
 ```
@@ -30,6 +30,17 @@ uv run python -c "import secrets; print(secrets.token_hex(24))"
 ```
 
 MongoDB only reads them the first time it starts. If you change one later, the API is refused with `Authentication failed`. The same message can mean that the very first start was interrupted. In development, start again with an empty database: `docker compose down -v` **deletes all its data**.
+
+### Google
+
+Optional: it lets students sign in with Google. Everything else works without it.
+
+1. In the [Google Cloud console](https://console.cloud.google.com/auth/clients), create a client of type **Web application** with the redirect address `http://localhost:5174/api/v1/auth/google/callback`.
+2. Put its ID and its secret in `.env`, as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+
+Until the web app exists, set `PUBLIC_URL=http://localhost:8000`, use `http://localhost:8000/api/v1/auth/google/callback` as the redirect address, and open <http://localhost:8000/api/v1/auth/google>. The trip ends on a `Not Found` page, which is normal: <http://localhost:8000/api/v1/me> then shows the account.
+
+Online, `PUBLIC_URL` is the `https://` address of the site, with nothing after the domain name.
 
 ## Run everything in Docker
 

@@ -3,15 +3,18 @@ import os
 import sys
 from collections.abc import Callable
 
+import httpx2
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 
 from app.config import Settings
-from app.deps import get_accounts
+from app.deps import get_accounts, get_google
+from app.google import Google
 from app.services.accounts import Accounts
 from app.services.sessions import Sessions
-from tests.fakes import FakeSessionStore, FakeUserStore
+from tests.fakes import FakeGoogleServer, FakeSessionStore, FakeUserStore
 
 
 @pytest.fixture(autouse=True)
@@ -48,11 +51,27 @@ def session_store() -> FakeSessionStore:
 
 
 @pytest.fixture
-def app(load_app: Callable[[], FastAPI], session_store: FakeSessionStore) -> FastAPI:
-    """The API, with accounts and sessions kept in memory."""
+def google_server() -> FakeGoogleServer:
+    return FakeGoogleServer()
+
+
+@pytest.fixture
+def google(google_server: FakeGoogleServer) -> Google:
+    http = httpx2.AsyncClient(transport=httpx2.MockTransport(google_server))
+    return Google(
+        "fake-client-id", SecretStr("fake-client-secret"), "https://testserver/back", http
+    )
+
+
+@pytest.fixture
+def app(
+    load_app: Callable[[], FastAPI], session_store: FakeSessionStore, google: Google
+) -> FastAPI:
+    """The API, with accounts and sessions kept in memory, and a false Google."""
     app = load_app()
     accounts = Accounts(FakeUserStore(), Sessions(session_store))
     app.dependency_overrides[get_accounts] = lambda: accounts
+    app.dependency_overrides[get_google] = lambda: google
     return app
 
 

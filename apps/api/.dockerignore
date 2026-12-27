@@ -1,0 +1,7 @@
+# Only what the image needs, so that a secret can never be copied in by accident.
+*
+!app
+!pyproject.toml
+!uv.lock
+**/*.env*
+**/__pycache__

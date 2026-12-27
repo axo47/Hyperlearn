@@ -160,7 +160,11 @@ function isMessage(value: unknown): value is Message {
     isObject(value) &&
     typeof value.id === "string" &&
     (value.author === "student" || value.author === "tutor") &&
-    typeof value.text === "string"
+    typeof value.text === "string" &&
+    (value.replies === undefined || (Array.isArray(value.replies) && value.replies.every(isMessage))) &&
+    (value.files === undefined ||
+      (Array.isArray(value.files) &&
+        value.files.every((f) => isObject(f) && typeof f.id === "string" && typeof f.name === "string")))
   );
 }
 

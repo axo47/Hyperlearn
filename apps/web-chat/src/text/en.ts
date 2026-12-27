@@ -66,6 +66,18 @@ export const en = {
     removeConversationWarning: (title: string) => `“${title}” will be deleted. This can’t be undone.`,
   },
 
+  study: {
+    chat: "Chat",
+    board: "Whiteboard",
+    code: "Code",
+    tools: "Subject tools",
+    attach: "Attach a file",
+    removeFile: "Remove",
+    startThread: "Reply in thread",
+    thread: (n: number) => (n === 1 ? "1 reply" : `${n} replies`),
+    reply: "Reply in this thread",
+  },
+
   chat: {
     greeting: (name: string) => `What are we learning, ${name}?`,
     placeholder: "Ask your question",

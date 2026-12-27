@@ -66,6 +66,18 @@ export const fr: Text = {
     removeConversationWarning: (title: string) => `«\u00a0${title}\u00a0» sera supprimée. C’est définitif.`,
   },
 
+  study: {
+    chat: "Discussion",
+    board: "Tableau blanc",
+    code: "Code",
+    tools: "Outils de la matière",
+    attach: "Joindre un fichier",
+    removeFile: "Retirer",
+    startThread: "Ouvrir un fil",
+    thread: (n: number) => (n === 1 ? "1 réponse" : `${n} réponses`),
+    reply: "Répondre dans ce fil",
+  },
+
   chat: {
     greeting: (name: string) => `Qu’est-ce qu’on apprend, ${name}\u00a0?`,
     placeholder: "Pose ta question",

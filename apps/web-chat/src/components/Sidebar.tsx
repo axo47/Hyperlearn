@@ -71,12 +71,6 @@ export function Sidebar({ account, conversations: kept, onClose }: Props) {
         {text.sidebar.newConversation}
       </Link>
 
-      <nav aria-label="Outils">
-        <NavLink to="/tableau" className="Sidebar-new">Tableau blanc</NavLink>
-        <NavLink to="/code" className="Sidebar-new">Code</NavLink>
-        <NavLink to="/pdf" className="Sidebar-new">PDF</NavLink>
-      </nav>
-
       <div className="Sidebar-search">
         <Search size={18} />
         <input

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Pdf } from "../types";
+import type { Pdf } from "../api/types";
 
 type SendProps = { busy: boolean; onSend: (t: string) => void };
 

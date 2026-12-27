@@ -13,7 +13,7 @@ uv run fastapi dev
 
 Then open <http://127.0.0.1:8000/docs> to see and try the endpoints. The server reloads when the code changes. The API does not start if a setting is missing or malformed; after changing `.env`, stop the server with Ctrl+C and start it again.
 
-To create an account, open `POST /api/v1/auth/register` on that page, click **Try it out**, fill in the three fields and click **Execute**. You are then signed in, and `GET /api/v1/me` works.
+To create an account, open `POST /api/v1/auth/register` on that page, click **Try it out**, fill in the three fields and click **Execute**. You are then signed in, and the `/api/v1/me` endpoints work.
 
 To try these, open the page as <http://localhost:8000/docs> in Chrome, Edge or Firefox. The session cookie is always `Secure`, and Safari refuses it without HTTPS.
 
@@ -45,7 +45,7 @@ On a Linux server, use Docker Engine 28 or later: older versions let machines on
 
 Create a file in `app/routes/` with an `APIRouter`, like `health.py`, and include its router in `app/main.py`. There is only one `FastAPI()`, in `app/main.py`.
 
-For a signed-in student only, add a `user: CurrentUser` parameter, from `app/deps.py`, and add the route to the list in `tests/routes/test_me.py`.
+For a signed-in student only, add a `user: CurrentUser` parameter, from `app/deps.py`, and add the route to the list in `tests/routes/test_me.py`. If it stores student data, delete that data in `Accounts.delete` too.
 
 ## Run in production without Docker
 

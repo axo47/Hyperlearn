@@ -39,6 +39,17 @@ class MongoUserStore:
     async def find_credentials_by_id(self, user_id: str) -> Credentials | None:
         return await self._find_one({"_id": ObjectId(user_id)})
 
+    async def replace_password_hash(self, user_id: str, old: str, new: str) -> bool:
+        with pymongo.timeout(TIMEOUT_SECONDS):
+            result = await self._users.update_one(
+                {"_id": ObjectId(user_id), "password_hash": old}, {"$set": {"password_hash": new}}
+            )
+        return result.matched_count == 1
+
+    async def delete(self, user_id: str) -> None:
+        with pymongo.timeout(TIMEOUT_SECONDS):
+            await self._users.delete_one({"_id": ObjectId(user_id)})
+
     async def _find_one(self, query: Mapping[str, Any]) -> Credentials | None:
         with pymongo.timeout(TIMEOUT_SECONDS):
             document = await self._users.find_one(query)

@@ -36,6 +36,18 @@ class WrongCredentialsError(Exception):
     """No account has this email and this password. Nothing says which one is wrong."""
 
 
+class WrongPasswordError(Exception):
+    """This is not the password of the signed-in student."""
+
+
+class NoPasswordError(Exception):
+    """The account has no password to change."""
+
+
+class AccountDeletedError(Exception):
+    """The account was deleted while this request was on its way."""
+
+
 class UserStore(Protocol):
     async def add(self, name: str, email: str, password_hash: str) -> User:
         """Raise `EmailTakenError` if the email is already used."""
@@ -44,6 +56,12 @@ class UserStore(Protocol):
     async def find_credentials(self, email: str) -> Credentials | None: ...
 
     async def find_credentials_by_id(self, user_id: str) -> Credentials | None: ...
+
+    async def replace_password_hash(self, user_id: str, old: str, new: str) -> bool:
+        """Change nothing and return `False` if the hash is no longer `old`."""
+        ...
+
+    async def delete(self, user_id: str) -> None: ...
 
 
 class Accounts:
@@ -81,6 +99,41 @@ class Accounts:
 
     async def sign_out(self, token: str) -> None:
         await self._sessions.end(token)
+
+    async def change_password(self, user_id: str, current: SecretStr, new: SecretStr) -> str:
+        """Sign out every device, then return a new token for the current one."""
+        credentials = await self._find_credentials(user_id)
+        if credentials.password_hash is None:
+            raise NoPasswordError
+        if not await verify_password(current, credentials.password_hash):
+            raise WrongPasswordError
+        new_hash = await hash_password(new)
+        # Fails if another change came first: `current` is then no longer the password.
+        if not await self._users.replace_password_hash(
+            user_id, credentials.password_hash, new_hash
+        ):
+            raise WrongPasswordError
+        # Only cleanup: these sessions stopped working with the old password.
+        await self._sessions.end_all(user_id)
+        return await self._sessions.start(user_id, new_hash)
+
+    async def delete(self, user_id: str, password: SecretStr | None) -> None:
+        """Delete the student's data. An account without a password needs none."""
+        password_hash = (await self._find_credentials(user_id)).password_hash
+        if password_hash is not None and (
+            password is None or not await verify_password(password, password_hash)
+        ):
+            raise WrongPasswordError
+        # The user comes last: after a failure halfway, the student can sign in and try again.
+        # Every new collection that holds student data must be emptied here too.
+        await self._sessions.end_all(user_id)
+        await self._users.delete(user_id)
+
+    async def _find_credentials(self, user_id: str) -> Credentials:
+        credentials = await self._users.find_credentials_by_id(user_id)
+        if credentials is None:
+            raise AccountDeletedError
+        return credentials
 
     async def _start_session(self, checked: Credentials) -> SignedIn:
         token = await self._sessions.start(checked.user.id, checked.password_hash)

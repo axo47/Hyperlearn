@@ -1,5 +1,6 @@
 """Stores that keep everything in memory and follow the same rules as the real ones."""
 
+from dataclasses import replace
 from datetime import UTC, datetime
 from itertools import count
 
@@ -23,6 +24,16 @@ class FakeUserStore:
 
     async def find_credentials_by_id(self, user_id: str) -> Credentials | None:
         return self.credentials.get(user_id)
+
+    async def replace_password_hash(self, user_id: str, old: str, new: str) -> bool:
+        credentials = self.credentials.get(user_id)
+        if credentials is None or credentials.password_hash != old:
+            return False
+        self.credentials[user_id] = replace(credentials, password_hash=new)
+        return True
+
+    async def delete(self, user_id: str) -> None:
+        self.credentials.pop(user_id, None)
 
     def _add(self, name: str, email: str, password_hash: str | None) -> User:
         if any(c.user.email == email for c in self.credentials.values()):

@@ -1,12 +1,8 @@
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tuteur IA</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+{
+  "compilerOptions": {
+    "target": "ES2020", "lib": ["ES2020", "DOM"], "module": "ESNext",
+    "moduleResolution": "bundler", "jsx": "react-jsx", "strict": true,
+    "noEmit": true, "skipLibCheck": true, "types": ["vite/client"]
+  },
+  "include": ["src"]
+}

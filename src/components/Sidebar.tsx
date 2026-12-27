@@ -17,9 +17,10 @@ export default function Sidebar(p: Props) {
         <details key={s.id} open style={{ '--accent': s.color } as React.CSSProperties}>
           <summary>{s.name}</summary>
           <ul>
-            {s.conversations.map((c) => (
-              <li key={c.id} className={c.id === p.activeId ? 'active' : ''}>
-                <button onClick={() => p.onSelect(c.id)}>{c.title}</button>
+            {s.conversations.filter((c) => !c.parentId).flatMap((root) =>
+              [root, ...s.conversations.filter((c) => c.parentId === root.id)]).map((c) => (
+              <li key={c.id} className={`${c.id === p.activeId ? 'active' : ''} ${c.parentId ? 'thread' : ''}`}>
+                <button onClick={() => p.onSelect(c.id)}>{c.title} <small>{c.tag}</small></button>
                 <button aria-label={`Supprimer ${c.title}`} onClick={() => p.onRemove(c.id)}>×</button>
               </li>
             ))}

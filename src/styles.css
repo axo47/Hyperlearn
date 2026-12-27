@@ -1,0 +1,289 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: #172033;
+  background: #fff;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.app {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: 100dvh;
+}
+.sidebar {
+  background: #eef1f7;
+  padding: 20px 14px;
+  overflow-y: auto;
+}
+h1 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+details {
+  margin-bottom: 14px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 10px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px 8px 0 0;
+  width: 70%;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  border-top: 3px solid var(--accent);
+  background: #fff;
+}
+li {
+  display: flex;
+}
+li button:first-child {
+  flex: 1;
+  text-align: left;
+  padding: 8px 10px;
+}
+li button:last-child {
+  padding: 0 10px;
+}
+li.active {
+  background: #dfe5f5;
+  font-weight: 600;
+}
+.add {
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+.chat,
+.terminal,
+.empty {
+  min-height: 0;
+  min-width: 0;
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+}
+header {
+  padding: 16px 24px;
+  border-bottom: 3px solid var(--accent);
+}
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.msg {
+  max-width: min(65ch, 90%);
+  padding: 10px 14px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  background: #eef1f7;
+  align-self: flex-start;
+}
+.msg.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #fff;
+}
+form {
+  display: flex;
+  gap: 8px;
+  padding: 16px 24px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #aab3c5;
+  border-radius: 8px;
+}
+form button {
+  background: var(--accent);
+  color: #fff;
+  padding: 0 20px;
+  border-radius: 8px;
+}
+.empty {
+  padding: 40px;
+}
+.terminal {
+  background: #15102a;
+  color: #e8e3ff;
+  padding: 20px;
+  overflow-y: auto;
+  font:
+    14px/1.6 ui-monospace,
+    Consolas,
+    monospace;
+}
+pre {
+  font: inherit;
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+pre.user {
+  color: #7ee7c7;
+}
+.terminal label {
+  display: flex;
+  gap: 8px;
+}
+textarea {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  resize: none;
+  color: #7ee7c7;
+}
+:focus-visible {
+  outline: 2px solid var(--accent, #2f5bea);
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 38dvh 1fr;
+  }
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+header h2 {
+  margin-right: auto;
+}
+select,
+header button,
+.panel button {
+  border: 1px solid #aab3c5;
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+.split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+}
+.split.solo {
+  grid-template-columns: 1fr;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-left: 1px solid #aab3c5;
+  overflow: auto;
+  min-width: 0;
+}
+.panel iframe {
+  flex: 1;
+  min-height: 300px;
+  border: 0;
+}
+.panel video {
+  width: 100%;
+}
+.code textarea {
+  background: #15102a;
+  color: #e8e3ff;
+  padding: 14px;
+  border-radius: 8px;
+  font:
+    14px/1.6 ui-monospace,
+    Consolas,
+    monospace;
+  white-space: pre;
+}
+.anim {
+  font-size: 2.2rem;
+  text-align: center;
+  padding: 40px 0;
+  animation: pop 0.5s;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim {
+    animation: none;
+  }
+}
+li.thread {
+  padding-left: 16px;
+}
+small {
+  opacity: 0.6;
+}
+.msg footer {
+  display: flex;
+  gap: 12px;
+  font-size: 0.75rem;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+.msg footer button {
+  padding: 0;
+  text-decoration: underline;
+  color: inherit;
+  background: none;
+}
+blockquote,
+aside {
+  white-space: pre-wrap;
+  padding: 10px 14px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+}
+.login {
+  flex-direction: column;
+  max-width: 340px;
+  margin: 15vh auto;
+}
+.login input {
+  flex: none;
+}
+
+.login button {
+  background: #2f5bea;
+  color: #fff;
+  border-radius: 8px;
+}
+@media (max-width: 900px) {
+  .split:not(.solo) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+}

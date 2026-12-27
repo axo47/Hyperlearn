@@ -1,0 +1,9 @@
+export type Message = { role: 'user' | 'tutor'; text: string }
+export type Conversation = { id: string; title: string; messages: Message[] }
+export type Subject = {
+  id: string
+  name: string
+  color: string
+  mode: 'chat' | 'terminal'
+  conversations: Conversation[]
+}

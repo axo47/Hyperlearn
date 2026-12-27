@@ -58,7 +58,7 @@
   opacity: 1;
 }
 
-.Composer-send {
+.Composer-button {
   display: grid;
   flex: none;
   place-items: center;
@@ -66,4 +66,41 @@
   height: 2.25rem;
   padding: 0;
   border-radius: 50%;
+}
+
+/* Also while the mouse is over it. */
+.Composer .icon.Composer-listening:enabled {
+  border-color: var(--action);
+  background: var(--marker);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .Composer-listening {
+    animation: Composer-listen 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes Composer-listen {
+  to {
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--action) 20%, transparent);
+  }
+}
+
+.DictationLine {
+  text-align: center;
+  text-wrap: balance;
+}
+
+.DictationLine:has(:not(:empty)) {
+  margin-top: 0.5rem;
+}
+
+.DictationLine button {
+  margin-left: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--action);
+  text-decoration: underline;
 }

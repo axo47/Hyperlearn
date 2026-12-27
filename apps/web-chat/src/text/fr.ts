@@ -83,6 +83,16 @@ export const fr: Text = {
     notFound: "Cette discussion n’existe pas, ou plus.",
   },
 
+  dictation: {
+    start: "Dicter",
+    stop: "Arrêter la dictée",
+    waiting: "J’attends ton navigateur… autorise le micro s’il te le demande.",
+    listening: (language: string) => `J’écoute en ${language}.`,
+    speak: (language: string) => `Parler en ${language}`,
+    privacy:
+      "Ton navigateur peut envoyer ta voix à une entreprise, comme Google pour Chrome, pour la transcrire.",
+  },
+
   settings: {
     title: "Paramètres",
     back: "Retour",
@@ -115,6 +125,11 @@ export const fr: Text = {
     invalid_new_password: passwordLength,
     database_unavailable: "Le service est indisponible. Réessaie dans un instant.",
     unreachable: "Le serveur ne répond pas. Réessaie dans un instant.",
+    "not-allowed": "Ton micro est bloqué. Autorise-le pour ce site dans ton navigateur, puis réessaie.",
+    "audio-capture": "Aucun micro trouvé. Branches-en un, puis réessaie.",
+    "service-not-allowed": "Ton navigateur n’autorise pas la dictée ici. Essaie Chrome ou Edge.",
+    network: "La dictée ne répond pas. Vérifie ta connexion, puis réessaie.",
+    "language-not-supported": "Ton navigateur ne prend pas en charge la dictée dans cette langue.",
     unknown: "Quelque chose n’a pas fonctionné. Réessaie.",
   },
 };

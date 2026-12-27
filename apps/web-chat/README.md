@@ -22,6 +22,10 @@ npm run dev
 
 Then open <http://localhost:5174>, not `127.0.0.1`: Google and the session cookie need one name. Use Chrome, Edge or Firefox, because Safari refuses the cookie without HTTPS.
 
+## Dictation
+
+The microphone button uses the speech recognition of the browser: Chrome, Edge, Safari, and Firefox from version 160 on a computer, which first downloads a large model. Elsewhere the button is not shown, but some browsers show it and then refuse. The browser may send the voice to a company, such as Google for Chrome; our server never receives it. Browsers only give the microphone to `localhost` or to a site in HTTPS.
+
 ## What is not real yet
 
 - The tutor's answers are simulated, in `src/api/tutor.ts`.
@@ -43,6 +47,6 @@ The check on GitHub fails when `generated.ts` no longer matches the API: its rou
 
 ## Where things are
 
-- Every sentence that students see is in `src/text/`, one file per language, in English by default. To add a language, copy `fr.ts`, translate it, and add it to `texts` in `useText.ts`.
+- Every sentence that students see is in `src/text/`, one file per language, in English by default. To add a language, copy `fr.ts`, translate it, and add it to `texts` in `useText.ts`. `npm run check` then asks for its variant for dictation, in `useDictation.ts`.
 - Only `src/api/client.ts` sends requests.
 - Colours and base styles are in `src/app/styles.css`. A large component has its own CSS file next to it.

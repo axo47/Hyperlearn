@@ -82,6 +82,17 @@ export const en = {
     notFound: "This chat doesn’t exist, or no longer does.",
   },
 
+  /** Languages come as this language names them, such as "French". */
+  dictation: {
+    start: "Dictate",
+    stop: "Stop dictating",
+    waiting: "Waiting for your browser… allow the microphone if it asks.",
+    listening: (language: string) => `Listening in ${language}.`,
+    speak: (language: string) => `Speak ${language}`,
+    privacy:
+      "Your browser may send your voice to a company, such as Google for Chrome, to turn it into text.",
+  },
+
   settings: {
     title: "Settings",
     back: "Back",
@@ -100,7 +111,7 @@ export const en = {
     delete: "Delete my account",
   },
 
-  /** By error code, from the API, from `/login?error=` or from a form. */
+  /** By error code, from the API, from `/login?error=`, from a form or from the browser's speech recognition. */
   errors: {
     wrong_credentials: "Wrong email or password.",
     wrong_password: "Wrong password.",
@@ -115,6 +126,11 @@ export const en = {
     invalid_new_password: passwordLength,
     database_unavailable: "The service is unavailable. Try again in a moment.",
     unreachable: "The server isn’t responding. Try again in a moment.",
+    "not-allowed": "Your microphone is blocked. Allow it for this site in your browser, then try again.",
+    "audio-capture": "No microphone found. Plug one in, then try again.",
+    "service-not-allowed": "Your browser doesn’t allow dictation here. Try Chrome or Edge.",
+    network: "Dictation isn’t responding. Check your connection, then try again.",
+    "language-not-supported": "Your browser can’t take dictation in this language.",
     unknown: "Something went wrong. Try again.",
   },
 };

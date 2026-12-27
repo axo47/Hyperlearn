@@ -1,9 +1,9 @@
-import { type Ref, useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import type { Account } from "../../api/auth";
-import { useText } from "../../text/useText";
+import { type Language, useText } from "../../text/useText";
 import "./ChatPage.css";
-import { Composer } from "./Composer";
+import { type BoxProps, Composer } from "./Composer";
 import type { Conversation, Conversations } from "./conversations";
 import { Message } from "./Message";
 import type { Tutor } from "./useTutor";
@@ -15,17 +15,15 @@ export function ChatPage({ account, conversations, tutor }: Props) {
   const text = useText();
   const { id } = useParams();
   const field = useFieldFocus();
+  // Here, so that it survives the first question, which replaces the box.
+  const dictationLanguage = useState<Language | null>(null);
+  const box = { ref: field.ref, focusField: field.focus, dictationLanguage };
   const conversation = conversations.conversations.find((one) => one.id === id);
   const isThinking = conversation !== undefined && tutor.isThinking(conversation.id);
   return (
     <main className="ChatPage">
       {id === undefined ? (
-        <NewConversation
-          account={account}
-          conversations={conversations}
-          tutor={tutor}
-          fieldRef={field.ref}
-        />
+        <NewConversation account={account} conversations={conversations} tutor={tutor} box={box} />
       ) : conversation === undefined ? (
         <div className="ChatPage-new">
           <h1>{text.chat.notFound}</h1>
@@ -43,7 +41,7 @@ export function ChatPage({ account, conversations, tutor }: Props) {
             // The send button had it, and is now disabled.
             field.focus();
           }}
-          fieldRef={field.ref}
+          box={box}
         />
       )}
       {/* Always there: screen readers announce a change, not a text that arrives with its page. */}
@@ -54,9 +52,9 @@ export function ChatPage({ account, conversations, tutor }: Props) {
   );
 }
 
-type FieldRef = { fieldRef: Ref<HTMLTextAreaElement> };
+type WithBox = { box: BoxProps };
 
-function NewConversation({ account, conversations, tutor, fieldRef }: Props & FieldRef) {
+function NewConversation({ account, conversations, tutor, box }: Props & WithBox) {
   const text = useText();
   const navigate = useNavigate();
   const [search] = useSearchParams();
@@ -81,7 +79,7 @@ function NewConversation({ account, conversations, tutor, fieldRef }: Props & Fi
         isThinking={false}
         isSaved={conversations.isSaved}
         onSend={start}
-        fieldRef={fieldRef}
+        box={box}
       />
     </div>
   );
@@ -92,14 +90,14 @@ type ExistingProps = {
   isThinking: boolean;
   isSaved: boolean;
   onSend: (question: string) => void;
-} & FieldRef;
+} & WithBox;
 
 function ExistingConversation({
   conversation,
   isThinking,
   isSaved,
   onSend,
-  fieldRef,
+  box,
 }: ExistingProps) {
   const text = useText();
   const { scrollerRef, contentRef, follow } = useFollowNewMessages();
@@ -129,7 +127,7 @@ function ExistingConversation({
             follow();
             onSend(question);
           }}
-          fieldRef={fieldRef}
+          box={box}
         />
       </div>
     </>
@@ -140,13 +138,13 @@ type ComposerWithNoteProps = {
   isThinking: boolean;
   isSaved: boolean;
   onSend: (question: string) => void;
-} & FieldRef;
+} & WithBox;
 
-function ComposerWithNote({ isThinking, isSaved, onSend, fieldRef }: ComposerWithNoteProps) {
+function ComposerWithNote({ isThinking, isSaved, onSend, box }: ComposerWithNoteProps) {
   const text = useText();
   return (
     <div className="ChatPage-composer">
-      <Composer isThinking={isThinking} onSend={onSend} ref={fieldRef} />
+      <Composer isThinking={isThinking} onSend={onSend} {...box} />
       {!isSaved && (
         // Hidden from screen readers, which the page tells.
         <p className="hint ChatPage-note" aria-hidden="true">

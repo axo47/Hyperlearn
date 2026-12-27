@@ -1,7 +1,10 @@
+import importlib
 import os
+import sys
+from collections.abc import Callable
 
 import pytest
-from pydantic import SecretStr
+from fastapi import FastAPI
 
 from app.config import Settings
 
@@ -23,5 +26,13 @@ def isolated_settings(configured_env_file: object, monkeypatch: pytest.MonkeyPat
 
 
 @pytest.fixture
-def settings() -> Settings:
-    return Settings(mongodb_uri=SecretStr("mongodb://localhost"))
+def load_app(isolated_settings: None, monkeypatch: pytest.MonkeyPatch) -> Callable[[], FastAPI]:
+    """Import `app.main` afresh at each call, because it reads the settings when imported."""
+    monkeypatch.setenv("MONGODB_URI", "mongodb://localhost")
+
+    def load() -> FastAPI:
+        sys.modules.pop("app.main", None)
+        app: FastAPI = importlib.import_module("app.main").app
+        return app
+
+    return load

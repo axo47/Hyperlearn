@@ -75,8 +75,7 @@ def test_env_file_does_not_depend_on_the_working_directory(configured_env_file: 
     assert configured_env_file == API_FOLDER / ".env"
 
 
-def test_env_example_lists_every_setting_without_values() -> None:
+def test_env_example_lists_every_required_setting_without_values() -> None:
     listed = dotenv_values(API_FOLDER / ".env.example")
-    assert {name.lower(): value for name, value in listed.items()} == dict.fromkeys(
-        Settings.model_fields, ""
-    )
+    required = [name for name, field in Settings.model_fields.items() if field.is_required()]
+    assert {name.lower(): value for name, value in listed.items()} == dict.fromkeys(required, "")

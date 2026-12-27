@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     )
 
     mongodb_uri: SecretStr
+    # `fastapi dev` sets it to "development". Any other value counts as production.
+    fastapi_env: str = "production"
 
     @field_validator("mongodb_uri")
     @classmethod

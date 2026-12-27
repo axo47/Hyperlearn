@@ -5,18 +5,21 @@ description = "The EasyLearn web API"
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
-  "fastapi>=0.168",
+  # Brings the `fastapi` command, Uvicorn and the test client. This variant leaves out the client
+  # for FastAPI's paid hosting, because we host the app ourselves.
+  "fastapi[standard-no-fastapi-cloud-cli]>=0.168",
   "pydantic-settings>=2.16",
-  "uvicorn>=0.58",
 ]
 
 [dependency-groups]
 dev = [
-  "httpx2>=2.18", # needed by Starlette's TestClient, which deprecates httpx
   "mypy>=2.5",
   "pytest>=9.2",
   "ruff>=0.17",
 ]
+
+[tool.fastapi]
+entrypoint = "app.main:app"
 
 [tool.uv]
 package = false

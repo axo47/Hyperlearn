@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from app.config import Settings
 from app.db.client import create_client, is_reachable
 from app.errors import add_error_handlers
-from app.routes import health
+from app.routes import auth, health
 
 API_PREFIX = "/api/v1"
 
@@ -37,3 +37,4 @@ app = FastAPI(
 )
 add_error_handlers(app)
 app.include_router(health.router, prefix=API_PREFIX)
+app.include_router(auth.router, prefix=API_PREFIX)

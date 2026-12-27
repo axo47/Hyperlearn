@@ -3,6 +3,7 @@ from typing import Any
 
 import pymongo
 from pymongo import AsyncMongoClient
+from pymongo.asynchronous.database import AsyncDatabase
 from pymongo.errors import PyMongoError
 
 from app.config import Settings
@@ -12,8 +13,11 @@ logger = logging.getLogger(__name__)
 TIMEOUT_SECONDS = 3
 # Created by docker/create-app-user.js, in the "admin" database.
 USERNAME = "easylearn"
+# The only database that this user can read and change.
+DATABASE = "easylearn"
 
 type MongoClient = AsyncMongoClient[dict[str, Any]]
+type MongoDatabase = AsyncDatabase[dict[str, Any]]
 
 
 def create_client(settings: Settings) -> MongoClient:

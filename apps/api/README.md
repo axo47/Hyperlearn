@@ -13,6 +13,8 @@ uv run fastapi dev
 
 Then open <http://127.0.0.1:8000/docs> to see and try the endpoints. The server reloads when the code changes. The API does not start if a setting is missing or malformed; after changing `.env`, stop the server with Ctrl+C and start it again.
 
+To create an account, open `POST /api/v1/auth/register` on that page, click **Try it out**, fill in the three fields and click **Execute**.
+
 If MongoDB is down, the API still starts. `/api/v1/health` then answers `503`, and the terminal shows the reason. It recovers by itself when MongoDB is back.
 
 Never commit `.env`: it holds secrets.

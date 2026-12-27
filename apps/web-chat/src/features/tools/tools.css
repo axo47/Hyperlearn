@@ -1,0 +1,12 @@
+.tool { display: flex; flex-direction: column; gap: 12px; width: min(var(--column), 100% - 32px); height: 100%; margin: 0 auto; padding: 56px 0 24px; overflow-y: auto; }
+.tool textarea { flex: 1; min-height: 260px; padding: 14px; background: var(--raised); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); font: 14px/1.6 ui-monospace, Consolas, monospace; white-space: pre; }
+.tool iframe { flex: 1; min-height: 480px; border: 1px solid var(--line); border-radius: var(--radius); }
+.board { width: 100%; flex-shrink: 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.board text { fill: currentColor; }
+.board path { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 1; animation: trace 1.2s ease both; }
+.board path.plot { stroke: var(--action); stroke-width: 3; }
+.board path.tangent { stroke: var(--danger); }
+.board .mark path { stroke-width: 7; opacity: 0.3; }
+.board .formula { font: italic 22px serif; }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .board path { animation: none; } }

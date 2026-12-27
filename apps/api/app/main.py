@@ -5,7 +5,8 @@ from fastapi import FastAPI
 
 from app.config import Settings
 from app.db.client import create_client, is_reachable
-from app.routes import health
+from app.errors import add_error_handlers
+from app.routes import auth, health
 
 API_PREFIX = "/api/v1"
 
@@ -30,5 +31,10 @@ app = FastAPI(
     openapi_url="/openapi.json" if settings.fastapi_env == "development" else None,
     # The redirect would go to whatever host the visitor's `Host` header names.
     redirect_slashes=False,
+    # In bytes. A request is read into memory before it is checked, so a huge one could stop the
+    # API. A route that receives files can set its own `max_body_size`, which replaces this one.
+    max_body_size=16 * 1024,
 )
+add_error_handlers(app)
 app.include_router(health.router, prefix=API_PREFIX)
+app.include_router(auth.router, prefix=API_PREFIX)

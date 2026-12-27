@@ -9,6 +9,7 @@ dependencies = [
   # for FastAPI's paid hosting, because we host the app ourselves.
   "fastapi[standard-no-fastapi-cloud-cli]>=0.168",
   "pydantic-settings>=2.16",
+  "pymongo>=4.20",
 ]
 
 [dependency-groups]

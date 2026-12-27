@@ -20,9 +20,14 @@ def isolated_settings(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture
-def load_app(isolated_settings: None, monkeypatch: pytest.MonkeyPatch) -> Callable[[], FastAPI]:
-    """Import `app.main` afresh at each call, because it reads the settings when imported."""
+def valid_settings(isolated_settings: None, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("MONGODB_URI", "mongodb://localhost")
+    monkeypatch.setenv("MONGODB_PASSWORD", "fake-password")
+
+
+@pytest.fixture
+def load_app(valid_settings: None) -> Callable[[], FastAPI]:
+    """Import `app.main` afresh at each call, because it reads the settings when imported."""
 
     def load() -> FastAPI:
         sys.modules.pop("app.main", None)

@@ -1,0 +1,11 @@
+{
+  "app": {
+    "title": "Hyperlearn"
+  },
+  "sidebar": {
+    "deleteConfirm": "Supprimer cette conversation et ses threads ?"
+  },
+  "login": {
+    "title": "Connexion"
+  }
+}

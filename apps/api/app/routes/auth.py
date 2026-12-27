@@ -1,42 +1,67 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import AfterValidator, BaseModel, EmailStr, Field, SecretStr, StringConstraints
+from fastapi import APIRouter, Depends, HTTPException, Response, status
+from pydantic import BaseModel, EmailStr, StringConstraints
 
 from app.deps import get_accounts
-from app.services.accounts import Accounts, EmailTakenError
-from app.services.passwords import normalize_password
+from app.routes.account_schemas import AccountResponse, NewPassword, Password
+from app.routes.session_cookie import SessionToken, clear_session, set_session
+from app.services.accounts import Accounts, EmailTakenError, WrongCredentialsError
 
-router = APIRouter(prefix="/auth")
+router = APIRouter(
+    prefix="/auth",
+    responses={
+        status.HTTP_503_SERVICE_UNAVAILABLE: {"description": "The database does not answer"},
+    },
+)
 
 
 class RegisterRequest(BaseModel):
     name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
     email: EmailStr
-    # Normalized first, so that the length counts the characters that are hashed.
-    password: Annotated[
-        SecretStr, AfterValidator(normalize_password), Field(min_length=12, max_length=128)
-    ]
+    password: NewPassword
 
 
-class RegisterResponse(BaseModel):
-    name: str
-    email: str
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: Password
 
 
 @router.post(
     "/register",
     status_code=status.HTTP_201_CREATED,
-    responses={
-        status.HTTP_409_CONFLICT: {"description": "The email is already used"},
-        status.HTTP_503_SERVICE_UNAVAILABLE: {"description": "The database does not answer"},
-    },
+    responses={status.HTTP_409_CONFLICT: {"description": "The email is already used"}},
 )
 async def register(
-    form: RegisterRequest, accounts: Annotated[Accounts, Depends(get_accounts)]
-) -> RegisterResponse:
+    form: RegisterRequest, response: Response, accounts: Annotated[Accounts, Depends(get_accounts)]
+) -> AccountResponse:
     try:
-        user = await accounts.register(form.name, form.email, form.password)
+        signed_in = await accounts.register(form.name, form.email, form.password)
     except EmailTakenError:
         raise HTTPException(status.HTTP_409_CONFLICT, "email_taken") from None
-    return RegisterResponse(name=user.name, email=user.email)
+    set_session(response, signed_in.token)
+    return AccountResponse.from_user(signed_in.user)
+
+
+@router.post(
+    "/login",
+    responses={status.HTTP_401_UNAUTHORIZED: {"description": "The email or password is wrong"}},
+)
+async def login(
+    form: LoginRequest, response: Response, accounts: Annotated[Accounts, Depends(get_accounts)]
+) -> AccountResponse:
+    try:
+        signed_in = await accounts.sign_in(form.email, form.password)
+    except WrongCredentialsError:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "wrong_credentials") from None
+    set_session(response, signed_in.token)
+    return AccountResponse.from_user(signed_in.user)
+
+
+@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
+async def logout(
+    token: SessionToken, response: Response, accounts: Annotated[Accounts, Depends(get_accounts)]
+) -> None:
+    if token is not None:
+        await accounts.sign_out(token)
+    clear_session(response)

@@ -1,3 +1,4 @@
+import secrets
 import unicodedata
 
 from anyio import CapacityLimiter, to_thread
@@ -10,6 +11,8 @@ from pydantic import SecretStr
 _hasher = PasswordHash((Argon2Hasher(time_cost=2, memory_cost=19456, parallelism=1),))
 # Many sign-ups at once wait their turn instead of using up the memory.
 _limiter = CapacityLimiter(4)
+# Nobody's password: it only gives `verify_password` something to work on.
+_unused_hash = _hasher.hash(secrets.token_urlsafe())
 
 
 def normalize_password(password: SecretStr) -> SecretStr:
@@ -29,6 +32,9 @@ async def hash_password(password: SecretStr) -> str:
     return await to_thread.run_sync(_hasher.hash, text, limiter=_limiter)
 
 
-async def verify_password(password: SecretStr, password_hash: str) -> bool:
+async def verify_password(password: SecretStr, password_hash: str | None) -> bool:
+    """Without a hash, say no after the same work, so that the time taken reveals nothing."""
     text = normalize_password(password).get_secret_value()
-    return await to_thread.run_sync(_hasher.verify, text, password_hash, limiter=_limiter)
+    checked_hash = _unused_hash if password_hash is None else password_hash
+    is_right = await to_thread.run_sync(_hasher.verify, text, checked_hash, limiter=_limiter)
+    return is_right and password_hash is not None

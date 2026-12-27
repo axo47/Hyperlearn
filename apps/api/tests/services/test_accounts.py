@@ -1,26 +1,62 @@
 import asyncio
 
+import pytest
 from pydantic import SecretStr
 
-from app.services.accounts import Accounts, User
+from app.services.accounts import (
+    Accounts,
+    SignedIn,
+    WrongCredentialsError,
+)
+from app.services.sessions import Sessions
+from tests.fakes import FakeSessionStore, FakeUserStore
+
+PASSWORD = SecretStr("fake-password")
+NEW_PASSWORD = SecretStr("new-fake-password")
+WRONG_PASSWORD = SecretStr("wrong-password")
 
 
-class FakeUserStore:
-    """Keep what it receives."""
-
-    async def add(self, name: str, email: str, password_hash: str) -> User:
-        self.email = email
-        self.password_hash = password_hash
-        return User(id="1", name=name, email=email)
+@pytest.fixture
+def users() -> FakeUserStore:
+    return FakeUserStore()
 
 
-def test_store_receives_a_hash_instead_of_the_password() -> None:
-    users = FakeUserStore()
-    asyncio.run(Accounts(users).register("Ada", "ada@example.com", SecretStr("fake-password")))
-    assert users.password_hash.startswith("$argon2id$")
+@pytest.fixture
+def accounts(users: FakeUserStore, session_store: FakeSessionStore) -> Accounts:
+    return Accounts(users, Sessions(session_store))
 
 
-def test_email_is_stored_in_lowercase() -> None:
-    users = FakeUserStore()
-    asyncio.run(Accounts(users).register("Ada", "Ada@Example.com", SecretStr("fake-password")))
-    assert users.email == "ada@example.com"
+@pytest.fixture
+def ada(accounts: Accounts) -> SignedIn:
+    return asyncio.run(accounts.register("Ada", "Ada@Example.com", PASSWORD))
+
+
+def test_store_receives_a_hash_instead_of_the_password(users: FakeUserStore, ada: SignedIn) -> None:
+    password_hash = users.credentials[ada.user.id].password_hash
+    assert password_hash is not None
+    assert password_hash.startswith("$argon2id$")
+
+
+def test_email_is_stored_in_lowercase(ada: SignedIn) -> None:
+    assert ada.user.email == "ada@example.com"
+
+
+def test_right_password_signs_in(accounts: Accounts, ada: SignedIn) -> None:
+    signed_in = asyncio.run(accounts.sign_in("ADA@example.com", PASSWORD))
+    assert asyncio.run(accounts.signed_in_user(signed_in.token)) == ada.user
+
+
+@pytest.mark.parametrize(
+    ("email", "password"),
+    [
+        ("ada@example.com", WRONG_PASSWORD),
+        ("unknown@example.com", PASSWORD),
+        ("no-password@example.com", PASSWORD),
+    ],
+)
+def test_refused_sign_in_does_not_say_why(
+    email: str, password: SecretStr, users: FakeUserStore, accounts: Accounts, ada: SignedIn
+) -> None:
+    users.add_without_password("Grace", "no-password@example.com")
+    with pytest.raises(WrongCredentialsError):
+        asyncio.run(accounts.sign_in(email, password))

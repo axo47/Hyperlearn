@@ -1,8 +1,35 @@
 """Stores that keep everything in memory and follow the same rules as the real ones."""
 
 from datetime import UTC, datetime
+from itertools import count
 
+from app.services.accounts import Credentials, EmailTakenError, User
 from app.services.sessions import Session
+
+
+class FakeUserStore:
+    def __init__(self) -> None:
+        self.credentials: dict[str, Credentials] = {}
+        self._ids = count(1)
+
+    async def add(self, name: str, email: str, password_hash: str) -> User:
+        return self._add(name, email, password_hash)
+
+    def add_without_password(self, name: str, email: str) -> User:
+        return self._add(name, email, None)
+
+    async def find_credentials(self, email: str) -> Credentials | None:
+        return next((c for c in self.credentials.values() if c.user.email == email), None)
+
+    async def find_credentials_by_id(self, user_id: str) -> Credentials | None:
+        return self.credentials.get(user_id)
+
+    def _add(self, name: str, email: str, password_hash: str | None) -> User:
+        if any(c.user.email == email for c in self.credentials.values()):
+            raise EmailTakenError
+        user = User(str(next(self._ids)), name, email, has_password=password_hash is not None)
+        self.credentials[user.id] = Credentials(user, password_hash)
+        return user
 
 
 class FakeSessionStore:

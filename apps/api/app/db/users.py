@@ -1,10 +1,13 @@
+from collections.abc import Mapping
 from datetime import UTC, datetime
+from typing import Any
 
 import pymongo
+from bson import ObjectId
 from pymongo.errors import DuplicateKeyError
 
 from app.db.client import TIMEOUT_SECONDS, MongoDatabase
-from app.services.accounts import EmailTakenError, User
+from app.services.accounts import Credentials, EmailTakenError, User
 
 
 class MongoUserStore:
@@ -28,4 +31,24 @@ class MongoUserStore:
                 result = await self._users.insert_one(document)
             except DuplicateKeyError as error:
                 raise EmailTakenError from error
-        return User(id=str(result.inserted_id), name=name, email=email)
+        return User(id=str(result.inserted_id), name=name, email=email, has_password=True)
+
+    async def find_credentials(self, email: str) -> Credentials | None:
+        return await self._find_one({"email": email})
+
+    async def find_credentials_by_id(self, user_id: str) -> Credentials | None:
+        return await self._find_one({"_id": ObjectId(user_id)})
+
+    async def _find_one(self, query: Mapping[str, Any]) -> Credentials | None:
+        with pymongo.timeout(TIMEOUT_SECONDS):
+            document = await self._users.find_one(query)
+        if document is None:
+            return None
+        password_hash = document.get("password_hash")
+        user = User(
+            id=str(document["_id"]),
+            name=document["name"],
+            email=document["email"],
+            has_password=password_hash is not None,
+        )
+        return Credentials(user, password_hash)

@@ -1,7 +1,7 @@
 import { FormEvent, useState } from "react";
-import { login, register } from "../../api/client";
+import { login, register, User } from "../../api/client";
 
-export default function Login({ onDone }: { onDone: () => void }) {
+export default function Login({ onDone }: { onDone: (user: User) => void }) {
   const [signup, setSignup] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -14,9 +14,9 @@ export default function Login({ onDone }: { onDone: () => void }) {
       return setError("Les deux mots de passe sont différents.");
     setBusy(true);
     try {
-      if (signup) await register(get("name"), get("email"), get("password"));
-      else await login(get("email"), get("password"));
-      onDone();
+      onDone(signup
+        ? await register(get("name"), get("email"), get("password"))
+        : await login(get("email"), get("password")));
     } catch {
       setError(
         signup

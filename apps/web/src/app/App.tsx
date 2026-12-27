@@ -11,7 +11,6 @@ import { initialSubjects, newConv } from "../api/data";
 import { askTutor, summarize } from "../api/client";
 import Sidebar from "../components/Sidebar";
 import Chat from "../features/chat/Chat";
-import Login from "../features/auth/Login";
 import { Code, Pdfs, Live } from "../components/Panels";
 
 const KEY = "tuteur-v2";
@@ -25,7 +24,6 @@ const load = (): Subject[] => {
 const PANELS = ["Aucun", "Code", "PDF", "Live"];
 
 export default function App() {
-  const [logged, setLogged] = useState(false);
   const [subjects, setSubjects] = useState<Subject[]>(load);
   const [activeId, setActiveId] = useState(
     () => subjects[0]?.conversations[0]?.id ?? "",
@@ -39,8 +37,6 @@ export default function App() {
     () => localStorage.setItem(KEY, JSON.stringify(subjects)),
     [subjects],
   );
-
-  if (!logged) return <Login onDone={() => setLogged(true)} />;
 
   const subject = subjects.find((s) =>
     s.conversations.some((c) => c.id === activeId),

@@ -1,3 +1,4 @@
+import AccountMenu from "../features/auth/AccountMenu";
 import type { Subject } from "../api/types";
 
 type Props = {
@@ -52,6 +53,7 @@ export default function Sidebar(p: Props) {
       <button className="add" onClick={p.onAddSubject}>
         + Matière
       </button>
+      <AccountMenu />
     </nav>
   );
 }

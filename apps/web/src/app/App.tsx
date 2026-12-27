@@ -204,7 +204,7 @@ export default function App() {
               }}
             />
             {panel === "Code" && (
-              <Code key={conv.id} busy={busy} onSend={send} />
+              <Code key={`code-${conv.id}`} busy={busy} onSend={send} />
             )}
             {panel === "PDF" && (
               <Pdfs

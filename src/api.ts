@@ -28,3 +28,7 @@ export async function summarize(model: string, messages: Message[]): Promise<{ t
   const q = messages.filter((m) => m.role === 'user').map((m) => `• ${m.text.slice(0, 80)}`)
   return { text: `(démo) Points abordés :\n${q.join('\n')}` }
 }
+
+export async function register(name: string, email: string, password: string): Promise<void> {
+  if (URL_API) await post('/register', { name, email, password })
+}

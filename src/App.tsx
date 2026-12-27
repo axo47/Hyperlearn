@@ -91,11 +91,15 @@ export default function App() {
             <select aria-label="Modèle" value={model} onChange={(e) => setModel(e.target.value)}>
               {MODELS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
             </select>
-            <select aria-label="Panneau de droite" value={panel}
-              onChange={(e) => setPanels({ ...panels, [conv.id]: e.target.value })}>
-              {PANELS.map((p) => <option key={p} value={p}>Panneau : {p}</option>)}
-            </select>
-            <button disabled={busy || !conv.messages.length} onClick={() => run(conv.id, async () => {
+            <div className="seg" role="group" aria-label="Panneau de droite">
+              {PANELS.map((p) => (
+                <button key={p} className={p === panel ? 'on' : ''}
+                  onClick={() => setPanels({ ...panels, [conv.id]: p })}>
+                  {p === 'Aucun' ? 'Chat seul' : p}
+                </button>
+              ))}
+            </div>
+            <button className="primary" disabled={busy || !conv.messages.length} onClick={() => run(conv.id, async () => {
               const { text } = await summarize(model, conv.messages)
               patch(conv.id, () => ({ summary: text }))
             })}>Résumer</button>

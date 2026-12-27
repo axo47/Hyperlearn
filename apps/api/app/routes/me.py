@@ -41,7 +41,9 @@ async def read_account(user: CurrentUser) -> AccountResponse:
     "/password",
     status_code=status.HTTP_204_NO_CONTENT,
     responses={
-        status.HTTP_403_FORBIDDEN: {"description": "The current password is wrong"},
+        status.HTTP_403_FORBIDDEN: {
+            "description": "The current password is wrong, or another website sent the request"
+        },
         status.HTTP_409_CONFLICT: {"description": "The account has no password"},
     },
 )
@@ -67,7 +69,11 @@ async def change_password(
 @router.post(
     "/delete",
     status_code=status.HTTP_204_NO_CONTENT,
-    responses={status.HTTP_403_FORBIDDEN: {"description": "The password is wrong"}},
+    responses={
+        status.HTTP_403_FORBIDDEN: {
+            "description": "The password is wrong, or another website sent the request"
+        }
+    },
 )
 async def delete_account(
     form: DeleteAccountRequest,

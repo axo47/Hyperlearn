@@ -11,6 +11,7 @@ from app.services.accounts import Accounts, EmailTakenError, WrongCredentialsErr
 router = APIRouter(
     prefix="/auth",
     responses={
+        status.HTTP_403_FORBIDDEN: {"description": "Another website sent the request"},
         status.HTTP_503_SERVICE_UNAVAILABLE: {"description": "The database does not answer"},
     },
 )

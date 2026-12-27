@@ -1,8 +1,9 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 
+from app.browser_origin import refuse_other_websites
 from app.config import Settings
 from app.db.client import create_client, is_reachable
 from app.errors import add_error_handlers
@@ -26,6 +27,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title="EasyLearn API",
     lifespan=lifespan,
+    dependencies=[Depends(refuse_other_websites)],
     # Development only: visitors do not need the API's description, and `/docs` and `/redoc` run
     # unpinned third-party JavaScript on this origin. Without this URL, neither page is served.
     openapi_url="/openapi.json" if settings.fastapi_env == "development" else None,

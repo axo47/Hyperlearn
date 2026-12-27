@@ -1,0 +1,39 @@
+# Gitleaks finds this file by itself when it scans the repo (see .github/workflows/security.yml).
+
+[extend]
+useDefault = true # keeps every built-in rule
+
+# The built-in rules miss a password written inside an address.
+[[rules]]
+id = "mongodb-address-password"
+description = "Password in a MongoDB address: change it, then keep it in .env only."
+# The password goes up to the last "@", in case someone forgot to percent-encode one inside it.
+# Quotes end the address, so that an "@" further along the line does not count.
+regex = '''mongodb(?:\+srv)?://[^\s"'`:@/]*:([^\s"'`]+)@'''
+keywords = ["mongodb"]
+
+# The scan covers the whole history, so a placeholder reported once would block every later check.
+[[rules.allowlists]]
+description = "The made-up password of the API's tests, and placeholders"
+regexes = [
+  '''^fake-password$''',
+  '''^<[A-Za-z _-]+>$''', # no digits: <password> passes, <Winter2026> does not
+  '''^\{[^{}]+\}$''',
+  '''^\$\{\w+(:\?[^{}]*)?\}$''', # not ${NAME:-default}, whose default can be a real password
+]
+
+# The built-in rules only catch a password here if it looks random, not one typed by hand.
+[[rules]]
+id = "mongodb-variable-password"
+description = "Value of a MongoDB password variable: change it, then keep it in .env only."
+# Starting with a letter or digit leaves out ${NAME} and <password>. The default in ${NAME:-default}
+# is checked, because it can be a real password.
+regex = '''MONGO(?:DB|_INITDB)(?:_ROOT)?_PASSWORD["']?[ \t]*[=:][ \t]*["']?(?:\$\{\w+:?-)?([A-Za-z0-9][^\s"'`\\,;}]*)'''
+keywords = ["mongo"]
+
+[[rules.allowlists]]
+description = "The made-up password of the API's tests, and code that reads or generates one"
+regexes = [
+  '''^fake-password$''',
+  '''^(?:os\.(?:environ|getenv)\b|process\.env\.|settings\.|secrets\.token_)''',
+]

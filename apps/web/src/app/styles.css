@@ -63,3 +63,10 @@ blockquote, aside { white-space: pre-wrap; padding: 10px 14px; border: 2px solid
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media (max-width: 900px) { .split:not(.solo) { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
 @media (max-width: 700px) { .app { grid-template-columns: 1fr; grid-template-rows: 35dvh 1fr; } .auth { grid-template-columns: 1fr; } }
+.board { width: 100%; flex-shrink: 0; border: 1px solid var(--line); border-radius: 12px; }
+.board path { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 1; animation: trace 1.2s ease both; }
+.board path.plot { stroke: var(--accent); stroke-width: 3; }
+.board path.tangent { stroke: #c2410c; }
+.board .mark path { stroke-width: 7; opacity: .3; }
+.board .formula { font: italic 22px serif; }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

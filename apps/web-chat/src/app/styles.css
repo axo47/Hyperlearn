@@ -1,0 +1,203 @@
+/* A school notebook: cool paper, green-black ink, one highlighter. */
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#fcfdfb, #141918);
+  --side: light-dark(#f0f4f1, #1a201f);
+  --raised: light-dark(#ffffff, #202827);
+  --hover: light-dark(#e3eae5, #2a3432);
+  --line: light-dark(#d5ddd8, #34403d);
+  --ink: light-dark(#17211f, #e7eeeb);
+  --muted: light-dark(#54625e, #a0aeaa);
+  --bubble: light-dark(#e6eee9, #2a3633);
+  --marker: light-dark(#ffe682, #5b5219);
+  --action: light-dark(#14534a, #a4dccc);
+  --on-action: light-dark(#ffffff, #0d1f1b);
+  --danger: light-dark(#a2301f, #ff9d8a);
+  --shadow: 0 1px 2px rgb(10 30 25 / 0.06), 0 8px 24px rgb(10 30 25 / 0.08);
+
+  --display: "Bricolage Grotesque Variable", "Segoe UI", sans-serif;
+  --body: "Instrument Sans Variable", "Segoe UI", sans-serif;
+
+  --radius: 12px;
+  --round: 26px;
+  --side-width: 272px;
+  /* The column of a conversation. */
+  --column: 46rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.6 var(--body);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+button:hover:enabled {
+  background: var(--hover);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+button.primary {
+  border-color: transparent;
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 600;
+}
+
+button.primary:hover:enabled {
+  background: color-mix(in oklab, var(--action) 88%, var(--page));
+}
+
+button.danger {
+  border-color: currentcolor;
+  color: var(--danger);
+}
+
+/* A button that is only an icon. It needs an `aria-label`. */
+button.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+button.icon:hover:enabled {
+  background: var(--hover);
+}
+
+input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+
+/* A label with its input inside. */
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.field input {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* The hint stays outside the label, so that it does not become part of the field's name. */
+.field-with-hint {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.925rem;
+}
+
+/* The colour of a subject. */
+.dot {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+}
+
+/* Only for screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A page with one message in the middle. */
+.notice {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  min-height: 100dvh;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* On its border, which would otherwise make a second line. */
+input:focus-visible {
+  outline-offset: -1px;
+}
+
+::selection {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

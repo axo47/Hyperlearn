@@ -1,0 +1,69 @@
+.Composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: var(--raised);
+  box-shadow: var(--shadow);
+}
+
+.Composer:has(textarea:focus-visible) {
+  border-color: var(--action);
+  box-shadow:
+    0 0 0 1px var(--action),
+    var(--shadow);
+}
+
+/* An invisible copy of the text gives its height to the field, which lies over it. */
+.Composer-grow {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.Composer-grow::after {
+  /* The space gives a height to an empty last line. */
+  content: attr(data-draft) " ";
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.Composer-grow::after,
+.Composer-grow textarea {
+  grid-area: 1 / 1;
+  min-width: 0;
+  /* Eight lines, then the field scrolls. */
+  max-height: calc(8 * 1.6em + 0.65rem);
+  margin: 0;
+  padding: 0.325rem 0.5rem 0.325rem 0.75rem;
+  border: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.Composer-grow textarea {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  /* The border of the whole box shows the focus. */
+  outline: none;
+  resize: none;
+}
+
+.Composer-grow textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.Composer-send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 50%;
+}

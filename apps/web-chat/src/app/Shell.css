@@ -1,0 +1,81 @@
+.Shell {
+  display: flex;
+  height: 100dvh;
+  /* Not `hidden`, which the browser can still scroll to show the folded bar. */
+  overflow: clip;
+}
+
+.Shell-side {
+  flex: none;
+  width: var(--side-width);
+  height: 100%;
+  border-right: 1px solid var(--line);
+  background: var(--side);
+  transition: margin-left 180ms ease-out;
+}
+
+.Shell-closed {
+  margin-left: calc(-1 * var(--side-width));
+}
+
+.Shell-page {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  /* Where the top line of a page starts. */
+  --page-start: 1.25rem;
+}
+
+/* After the button, when there is one. */
+.Shell-page:has(> .Shell-open) {
+  --page-start: 3.5rem;
+}
+
+.Shell-page > .Shell-open {
+  position: absolute;
+  top: 0.625rem;
+  left: 0.625rem;
+  z-index: 1;
+}
+
+/* `:where` lets each page change this with a single class. */
+:where(.Shell-page > main) {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* The same width as in Shell.tsx. */
+@media (max-width: 759.98px) {
+  .Shell-side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    max-width: 85vw;
+    box-shadow: var(--shadow);
+    transition: translate 180ms ease-out;
+  }
+
+  .Shell-closed {
+    margin-left: 0;
+    box-shadow: none;
+    translate: -100%;
+  }
+
+  .Shell-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgb(8 16 14 / 0.45);
+    animation: Shell-appear 180ms ease-out;
+  }
+}
+
+@keyframes Shell-appear {
+  from {
+    opacity: 0;
+  }
+}

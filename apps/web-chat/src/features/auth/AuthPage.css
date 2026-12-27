@@ -1,0 +1,116 @@
+.AuthPage {
+  display: grid;
+  /* `minmax` lets the fields shrink on a narrow phone. */
+  grid-template-columns: minmax(0, 22rem);
+  place-content: center;
+  gap: 1.25rem;
+  min-height: 100dvh;
+  padding: 2rem 1.25rem;
+}
+
+.AuthPage-header {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.AuthPage-header h1 {
+  color: var(--ink);
+  font-size: 2.75rem;
+  letter-spacing: -0.03em;
+}
+
+/* A stroke of highlighter: low on the letters, with uneven ends. */
+.AuthPage-name {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.AuthPage-name::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 52% -0.18em 4%;
+  border-radius: 0.3em 0.1em 0.35em 0.12em;
+  background: var(--marker);
+  transform: rotate(-1.2deg);
+}
+
+.AuthPage-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 120ms;
+}
+
+.AuthPage-google:hover {
+  background: var(--hover);
+}
+
+.AuthPage-or {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.AuthPage-or::before,
+.AuthPage-or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+.AuthPage-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.AuthPage-form .primary {
+  padding-block: 0.7rem;
+}
+
+.AuthPage .LanguageSwitch {
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* Discreet here: the highlighter is for the name of the app. */
+.AuthPage .LanguageSwitch [aria-pressed="true"] {
+  background: none;
+  font-weight: 600;
+}
+
+.AuthPage-switch {
+  color: var(--muted);
+  font-size: 0.925rem;
+  text-align: center;
+}
+
+/* It reads as a link in the sentence. */
+.AuthPage-switch button {
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--action);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.AuthPage-switch button:hover:enabled {
+  background: none;
+  text-decoration-thickness: 2px;
+}

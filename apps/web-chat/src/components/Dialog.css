@@ -1,0 +1,43 @@
+.Dialog {
+  width: min(26rem, 100vw - 2rem);
+  /* No padding or border: a click on the element itself is then a click on the backdrop. */
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+
+/* It only holds the focus while its buttons are disabled. */
+.Dialog:focus-visible {
+  outline: none;
+}
+
+.Dialog::backdrop {
+  background: light-dark(rgb(10 30 25 / 0.3), rgb(0 0 0 / 0.5));
+}
+
+.Dialog-content,
+.Dialog-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.Dialog-content {
+  padding: 1.25rem;
+  /* A long name without spaces. */
+  overflow-wrap: anywhere;
+}
+
+.Dialog-title {
+  font-size: 1.2rem;
+}
+
+.Dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}

@@ -38,7 +38,7 @@ Optional: it lets students sign in with Google. Everything else works without it
 1. In the [Google Cloud console](https://console.cloud.google.com/auth/clients), create a client of type **Web application** with the redirect address `http://localhost:5174/api/v1/auth/google/callback`.
 2. Put its ID and its secret in `.env`, as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 
-Until the web app exists, set `PUBLIC_URL=http://localhost:8000`, use `http://localhost:8000/api/v1/auth/google/callback` as the redirect address, and open <http://localhost:8000/api/v1/auth/google>. The trip ends on a `Not Found` page, which is normal: <http://localhost:8000/api/v1/me> then shows the account.
+To try it, start the web app as explained in [its README](../web-chat/README.md).
 
 Online, `PUBLIC_URL` is the `https://` address of the site, with nothing after the domain name.
 

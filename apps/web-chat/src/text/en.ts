@@ -1,0 +1,122 @@
+import { NAME_MAX_LENGTH, PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "../api/generated";
+
+const passwordLength = `A password has between ${PASSWORD_MIN_LENGTH} and ${PASSWORD_MAX_LENGTH} characters.`;
+
+/** Every sentence that students see. Each other language has the same shape. */
+export const en = {
+  appName: "EasyLearn",
+  /** The language, named in itself. */
+  languageName: "English",
+  language: "Language",
+
+  loading: "Loading…",
+
+  unreachable: {
+    title: "The server isn’t responding",
+    explanation: "Check your connection, then try again.",
+    retry: "Try again",
+  },
+
+  auth: {
+    welcome: "Your notes, explained.",
+    google: "Continue with Google",
+    or: "or",
+    signIn: "Sign in",
+    signUp: "Create my account",
+    toSignUp: "No account yet?",
+    toSignUpAction: "Create an account",
+    toSignIn: "Already have an account?",
+    toSignInAction: "Sign in",
+    name: "Name",
+    email: "Email",
+    password: "Password",
+    passwordHint: `At least ${PASSWORD_MIN_LENGTH} characters.`,
+  },
+
+  sidebar: {
+    label: "Chats",
+    open: "Open menu",
+    close: "Close menu",
+    newConversation: "New chat",
+    newConversationIn: (subject: string) => `New chat in ${subject}`,
+    search: "Search",
+    noResult: "No chats found.",
+    withoutSubject: "No subject",
+    addSubject: "Add a subject",
+    options: (name: string) => `Options for ${name}`,
+    rename: "Rename",
+    remove: "Delete",
+    settings: "Settings",
+    signOut: "Sign out",
+    accountMenu: "Account menu",
+  },
+
+  dialog: {
+    cancel: "Cancel",
+    save: "Save",
+    remove: "Delete",
+    newSubject: "New subject",
+    renameSubject: "Rename subject",
+    subjectName: "Subject name",
+    renameConversation: "Rename chat",
+    conversationName: "Chat name",
+    removeSubject: (name: string) => `Delete ${name}?`,
+    removeSubjectWarning: "All its chats will be deleted. This can’t be undone.",
+    removeConversation: "Delete this chat?",
+    removeConversationWarning: (title: string) => `“${title}” will be deleted. This can’t be undone.`,
+  },
+
+  chat: {
+    greeting: (name: string) => `What are we learning, ${name}?`,
+    placeholder: "Ask your question",
+    send: "Send",
+    copy: "Copy",
+    copied: "Copied",
+    student: "You",
+    tutor: "Tutor",
+    thinking: "The tutor is thinking…",
+    demo: "Simulated answers: the real tutor is coming soon.",
+    demoAnswer: (question: string) =>
+      `Simulated answer to “${question}”.\n\nThe real tutor isn’t connected yet. It will help you find the answer step by step.`,
+    notSaved: "Your chats aren’t being saved: this browser’s storage is full or blocked.",
+    notFound: "This chat doesn’t exist, or no longer does.",
+  },
+
+  settings: {
+    title: "Settings",
+    back: "Back",
+    account: "Account",
+    password: "Password",
+    currentPassword: "Current password",
+    newPassword: "New password",
+    passwordEffect: "Your other devices will be signed out.",
+    changePassword: "Change password",
+    passwordChanged: "Password changed.",
+    googleAccount: "You sign in with Google.",
+    deletion: "Delete account",
+    deletionWarning:
+      "Your account and the chats kept in this browser will be deleted. This can’t be undone.",
+    deletionConfirm: "Delete for good?",
+    delete: "Delete my account",
+  },
+
+  /** By error code, from the API, from `/login?error=` or from a form. */
+  errors: {
+    wrong_credentials: "Wrong email or password.",
+    wrong_password: "Wrong password.",
+    missing_password: "Enter your password.",
+    email_taken: "This email already has an account. Sign in the way you signed up.",
+    google_cancelled: "Google sign-in cancelled.",
+    google_failed: "Signing in with Google didn’t work. Try again.",
+    invalid_name: `Enter your name, in ${NAME_MAX_LENGTH} characters at most.`,
+    invalid_email: "This email isn’t valid.",
+    invalid_password: passwordLength,
+    invalid_current_password: passwordLength,
+    invalid_new_password: passwordLength,
+    database_unavailable: "The service is unavailable. Try again in a moment.",
+    unreachable: "The server isn’t responding. Try again in a moment.",
+    unknown: "Something went wrong. Try again.",
+  },
+};
+
+export type Text = typeof en;

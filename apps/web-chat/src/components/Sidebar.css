@@ -1,0 +1,238 @@
+.Sidebar {
+  /* The height of one line of the list. */
+  --row: 2.1rem;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: 0.925rem;
+}
+
+.Sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.6rem 0.4rem 1.1rem;
+}
+
+.Sidebar-name {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.Sidebar-new,
+.Sidebar-add {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.35rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+}
+
+.Sidebar-new {
+  flex: none;
+  margin: 0 0.6rem;
+  font-weight: 600;
+}
+
+.Sidebar-new:hover {
+  background: var(--hover);
+}
+
+.Sidebar-search {
+  position: relative;
+  flex: none;
+  margin: 0.3rem 0.6rem 0.6rem;
+}
+
+.Sidebar-search svg {
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  color: var(--muted);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.Sidebar-search input {
+  padding: 0.4rem 0.6rem 0.4rem 2.2rem;
+  border-radius: 8px;
+}
+
+.Sidebar-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.Sidebar-list {
+  flex: 1;
+  min-height: 0;
+  padding: 0 0.6rem 0.6rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.Sidebar-list section {
+  margin-bottom: 0.5rem;
+}
+
+.Sidebar-row {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.Sidebar-row:hover {
+  background: var(--hover);
+}
+
+.Sidebar-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.Sidebar-subject {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+}
+
+.Sidebar-subject button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  height: var(--row);
+  padding: 0 0.3rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  text-align: left;
+}
+
+.Sidebar-subject svg {
+  flex: none;
+  color: var(--muted);
+  transition: rotate 120ms;
+}
+
+.Sidebar-subject [aria-expanded="true"] svg {
+  rotate: 90deg;
+}
+
+.Sidebar-heading {
+  padding: 0.5rem 0.6rem 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.Sidebar-conversations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Sidebar-conversation {
+  /* Under the name of the subject. */
+  padding-left: 1.75rem;
+  border-radius: inherit;
+  color: inherit;
+  line-height: var(--row);
+  text-decoration: none;
+}
+
+.Sidebar-heading + .Sidebar-conversations .Sidebar-conversation {
+  padding-left: 0.6rem;
+}
+
+/* A stroke of highlighter: its corners are not all the same. */
+.Sidebar-row:has([aria-current="page"]) {
+  border-radius: 4px 11px 5px 9px;
+  background: var(--marker);
+}
+
+/* Drawn outside, the outline would be cut off by the list. */
+.Sidebar-row :focus-visible {
+  outline-offset: -2px;
+}
+
+.Sidebar-small {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.9rem;
+  height: var(--row);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.Sidebar-small:hover,
+.Sidebar-row:has([aria-current="page"]) .Sidebar-small {
+  color: var(--ink);
+}
+
+/* Darker than what is under it, which is sometimes the highlighter. */
+.Sidebar-row .Sidebar-small:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--ink) 10%, transparent);
+}
+
+/* Hidden from the eye only, so that the keyboard still reaches it. */
+.Sidebar-options {
+  opacity: 0;
+}
+
+.Sidebar-row:hover .Sidebar-options,
+.Sidebar-row:focus-within .Sidebar-options,
+.Sidebar-options[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.Sidebar-empty {
+  padding: 0.5rem 0.6rem;
+  color: var(--muted);
+}
+
+.Sidebar-add {
+  width: 100%;
+  color: var(--muted);
+}
+
+.Sidebar-account {
+  flex: none;
+  padding: 0.5rem 0.6rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (hover: none) {
+  .Sidebar-options {
+    opacity: 1;
+  }
+}
+
+@media (pointer: coarse) {
+  .Sidebar {
+    --row: 2.6rem;
+  }
+
+  .Sidebar-small {
+    width: 2.4rem;
+  }
+
+  /* Under 16px, an iPhone zooms in when the field is touched. */
+  .Sidebar-search input {
+    font-size: 1rem;
+  }
+}

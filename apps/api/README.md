@@ -1,24 +1,47 @@
 # EasyLearn API
 
-The web API of EasyLearn. It needs [uv](https://docs.astral.sh/uv/) 0.9.17 or later, because older versions do not understand `exclude-newer = "7 days"`. Run every command from this folder.
+The web API of EasyLearn. It needs [uv](https://docs.astral.sh/uv/) 0.9.17 or later, because older versions do not understand `exclude-newer = "7 days"`. MongoDB runs in Docker, so start Docker Desktop too. Run every command from this folder.
 
 ## Start
 
 ```bash
 uv sync --locked
-cp .env.example .env    # then fill in every value
+cp .env.example .env    # then fill in every empty value
+docker compose up -d mongo
 uv run fastapi dev
 ```
 
 Then open <http://127.0.0.1:8000/docs> to see and try the endpoints. The server reloads when the code changes. The API does not start if a setting is missing or malformed; after changing `.env`, stop the server with Ctrl+C and start it again.
 
+If MongoDB is down, the API still starts. `/api/v1/health` then answers `503`, and the terminal shows the reason. It recovers by itself when MongoDB is back.
+
 Never commit `.env`: it holds secrets.
+
+### Passwords
+
+Choose two different ones, made of letters and digits only: Docker and Python do not read `$`, `#` or quotes in `.env` the same way. This prints one:
+
+```bash
+uv run python -c "import secrets; print(secrets.token_hex(24))"
+```
+
+MongoDB only reads them the first time it starts. If you change one later, the API is refused with `Authentication failed`. The same message can mean that the very first start was interrupted. In development, start again with an empty database: `docker compose down -v` **deletes all its data**.
+
+## Run everything in Docker
+
+```bash
+docker compose up --build
+```
+
+This runs MongoDB and the API as in production, on <http://127.0.0.1:8000/api/v1/health>, without `/docs` or reloading. Stop `fastapi dev` first, since both use port 8000. `docker compose down` stops everything and keeps the data.
+
+On a Linux server, use Docker Engine 28 or later: older versions let machines on the same network reach ports published on `127.0.0.1`.
 
 ## Add an endpoint
 
 Create a file in `app/routes/` with an `APIRouter`, like `health.py`, and include its router in `app/main.py`. There is only one `FastAPI()`, in `app/main.py`.
 
-## Run in production
+## Run in production without Docker
 
 ```bash
 uv run fastapi run --host 127.0.0.1

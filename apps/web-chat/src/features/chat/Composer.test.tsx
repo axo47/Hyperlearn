@@ -79,6 +79,7 @@ test("spoken words follow the typed ones, up to the last, and are not sent", asy
   await clickButton(en.dictation.stop);
   recognition.hear("what is a derivative", " and why");
   act(() => recognition.onend?.());
+  expect(document.activeElement).toBe(field);
 
   expect(recognition.stop).toHaveBeenCalled();
   expect(field).toHaveProperty("value", "Hello, what is a derivative and why");
@@ -88,7 +89,6 @@ test("spoken words follow the typed ones, up to the last, and are not sent", asy
 test("Enter ends the dictation first, then sends the complete text", async () => {
   const { onSend, recognition } = await dictateAfter("Hello");
   recognition.hear("you");
-  expect(screen.getByRole("button", { name: en.chat.send })).toHaveProperty("disabled", true);
 
   await userEvent.keyboard("{Enter}");
   recognition.hear("you too");
@@ -98,6 +98,19 @@ test("Enter ends the dictation first, then sends the complete text", async () =>
 
   await userEvent.keyboard("{Enter}");
   expect(onSend.mock.calls).toEqual([["Hello you too"]]);
+});
+
+test("Send, while dictating, ends the dictation and leaves Enter ready to send", async () => {
+  const { onSend, recognition } = await dictateAfter("Hello");
+  recognition.hear("you");
+
+  await clickButton(en.chat.send);
+  expect(recognition.stop).toHaveBeenCalled();
+  expect(onSend).not.toHaveBeenCalled();
+  act(() => recognition.onend?.());
+
+  await userEvent.keyboard("{Enter}");
+  expect(onSend.mock.calls).toEqual([["Hello you"]]);
 });
 
 test("typing ends the dictation, whose next words do not replace what was typed", async () => {
@@ -127,12 +140,14 @@ test("the microphone stops when the student goes to another window", async () =>
   expect(recognition.stop).toHaveBeenCalled();
 });
 
-test("a refused microphone is explained", async () => {
+test("a refused microphone is explained, until the question is sent", async () => {
   const { recognition } = await dictateAfter("Hello");
 
   act(() => recognition.onerror?.({ error: "not-allowed" }));
 
   expect(screen.getByRole("alert").textContent).toBe(en.errors["not-allowed"]);
+  await userEvent.keyboard("{Enter}");
+  expect(screen.queryByRole("alert")).toBeNull();
 });
 
 test("another language can be chosen while listening, without losing the last words", async () => {

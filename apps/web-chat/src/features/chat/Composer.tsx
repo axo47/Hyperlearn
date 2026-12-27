@@ -24,18 +24,22 @@ export function Composer({ isThinking, onSend, ref, focusField, dictationLanguag
   const box = useRef<HTMLDivElement>(null);
   const dictation = useDictation(box, setDraft, dictationLanguage);
   const { status, isOn } = dictation;
+  const isIdle = status === "idle";
   const question = draft.trim();
-  // The student reads the complete text first.
-  const canSend = question !== "" && !isThinking && status === "idle";
+  const canSend = question !== "" && !isThinking;
 
   // The last words stay in view when there are more than the field can show.
   useLayoutEffect(() => {
     const field = box.current?.querySelector("textarea");
-    if (field && status !== "idle") field.scrollTop = field.scrollHeight;
-  }, [draft, status]);
+    if (field && !isIdle) field.scrollTop = field.scrollHeight;
+  }, [draft, isIdle]);
 
   function send() {
+    // The student reads the complete text first.
+    if (!isIdle) return dictation.finish();
     if (!canSend) return;
+    // Its last error is not about this question.
+    dictation.drop();
     setDraft("");
     onSend(question);
   }
@@ -44,8 +48,7 @@ export function Composer({ isThinking, onSend, ref, focusField, dictationLanguag
     // During a composition, Enter only confirms the accent or the character.
     if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
     event.preventDefault();
-    if (status === "idle") send();
-    else dictation.finish();
+    send();
   }
 
   return (
@@ -54,6 +57,7 @@ export function Composer({ isThinking, onSend, ref, focusField, dictationLanguag
         className="Composer"
         onSubmit={(event) => {
           event.preventDefault();
+          focusField();
           send();
         }}
       >
@@ -78,18 +82,24 @@ export function Composer({ isThinking, onSend, ref, focusField, dictationLanguag
             type="button"
             className={`icon Composer-button ${status === "listening" ? "Composer-listening" : ""}`}
             aria-label={isOn ? text.dictation.stop : text.dictation.start}
-            disabled={status === "finishing"}
+            aria-disabled={status === "finishing"}
             onClick={() => {
               // There, Enter ends the dictation, then sends. Here, it would start another one.
               focusField();
-              if (isOn) dictation.finish();
-              else dictation.start(draft);
+              if (isIdle) dictation.start(draft);
+              else dictation.finish();
             }}
           >
             {isOn ? <Square size={14} fill="currentColor" /> : <Mic size={20} />}
           </button>
         )}
-        <button className="primary Composer-button" aria-label={text.chat.send} disabled={!canSend}>
+        <button
+          className="primary Composer-button"
+          aria-label={text.chat.send}
+          // Grey during a dictation, but not `disabled`: pressing it ends the dictation.
+          aria-disabled={!isIdle}
+          disabled={isIdle && !canSend}
+        >
           <ArrowUp size={20} />
         </button>
       </form>

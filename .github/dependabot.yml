@@ -9,6 +9,15 @@ updates:
     groups:
       python:
         patterns: ["*"]
+  - package-ecosystem: uv
+    directory: /apps/api
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      api:
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

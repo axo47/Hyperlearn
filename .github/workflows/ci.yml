@@ -63,3 +63,35 @@ jobs:
       # Ni base de données ni secret : les tests n'en ont pas besoin.
       - name: Tests
         run: uv run --no-sync pytest
+
+  web-chat:
+    name: Application web (types, build et tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: apps/web-chat
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Installer (versions du lockfile)
+        run: npm ci
+      - name: Types et build
+        run: npm run build
+      - name: Tests
+        run: npm test
+      # Les types viennent de l'API : si elle change sans eux, l'application ne lui correspond plus.
+      - name: Types de l'API à jour
+        run: |
+          npm run types
+          git diff --exit-code -- src/api/generated.ts

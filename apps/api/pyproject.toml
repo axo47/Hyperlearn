@@ -8,6 +8,7 @@ dependencies = [
   # Brings the `fastapi` command, Uvicorn and the test client. This variant leaves out the client
   # for FastAPI's paid hosting, because we host the app ourselves.
   "fastapi[standard-no-fastapi-cloud-cli]>=0.168",
+  "httpx2>=2.18",
   "pwdlib[argon2]>=0.4.2",
   "pydantic-settings>=2.16",
   "pymongo>=4.20",

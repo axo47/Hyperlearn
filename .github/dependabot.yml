@@ -18,6 +18,15 @@ updates:
     groups:
       api:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /apps/web-chat
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      web-chat:
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

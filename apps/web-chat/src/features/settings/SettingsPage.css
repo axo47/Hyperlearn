@@ -1,0 +1,79 @@
+/* Stays in place, so that the page does not scroll under the button that opens the side bar. */
+.SettingsPage-bar {
+  position: sticky;
+  top: 0;
+  /* The link has its own space around its text. */
+  padding: 0.75rem 1.5rem 0.75rem calc(var(--page-start) - 0.5rem);
+  background: var(--page);
+}
+
+.SettingsPage-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.25rem;
+  padding: 0 0.7rem;
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.SettingsPage-back:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.SettingsPage-column {
+  display: grid;
+  gap: 2rem;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+}
+
+.SettingsPage-column h1 {
+  font-size: 1.75rem;
+}
+
+.SettingsPage-part {
+  display: grid;
+  /* A long name or email must not widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.SettingsPage-part h2 {
+  font-size: 1.15rem;
+}
+
+.SettingsPage-details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.4rem 1.5rem;
+  margin: 0;
+}
+
+.SettingsPage-details dt {
+  color: var(--muted);
+}
+
+.SettingsPage-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.SettingsPage-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.SettingsPage-form button {
+  justify-self: start;
+}
+
+.SettingsPage-status:empty {
+  /* Out of the layout, but still there for screen readers. */
+  position: absolute;
+}

@@ -1,0 +1,121 @@
+.ChatPage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  height: 100dvh;
+}
+
+/* A new conversation, or one that does not exist: everything in the middle. */
+.ChatPage-new {
+  display: grid;
+  align-content: safe center;
+  justify-items: center;
+  gap: 1.25rem;
+  flex: 1;
+  min-height: 0;
+  /* The top stays free for the button of the side bar. */
+  padding: 3.5rem 1rem;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.ChatPage-new h1 {
+  max-width: 100%;
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.125rem);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ChatPage-new a {
+  color: var(--action);
+}
+
+.ChatPage-subject {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.ChatPage-title {
+  flex: none;
+  padding: 0 1rem 0 var(--page-start);
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 3.5rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ChatPage-scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* On both sides, so that the messages stay in line with the field. */
+  scrollbar-gutter: stable both-edges;
+}
+
+.ChatPage-messages {
+  max-width: var(--column);
+  margin-inline: auto;
+  padding: 1rem 1rem 2rem;
+}
+
+.ChatPage-list {
+  display: grid;
+  /* Without it, a long word would widen the column. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.ChatPage-thinking {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  /* The same as between two messages. */
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.ChatPage-thinking::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--action);
+}
+
+/* Shortening an endless animation, as the base styles do, would make it blink. */
+@media (prefers-reduced-motion: no-preference) {
+  .ChatPage-thinking::before {
+    animation: ChatPage-breathe 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ChatPage-breathe {
+  from {
+    opacity: 0.25;
+    scale: 0.8;
+  }
+}
+
+.ChatPage-bottom {
+  flex: none;
+  padding: 0 1rem 0.75rem;
+}
+
+.ChatPage-composer {
+  width: 100%;
+  max-width: calc(var(--column) - 2rem);
+  margin-inline: auto;
+  text-align: start;
+}
+
+.ChatPage-note {
+  margin-top: 0.5rem;
+  text-align: center;
+}

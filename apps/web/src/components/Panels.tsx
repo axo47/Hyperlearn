@@ -1,6 +1,5 @@
 import { useState } from "react";
 import LessonPage from "../features/lesson/LessonPage";
-import type { Pdf } from "../api/types";
 
 type SendProps = { busy: boolean; onSend: (t: string) => void };
 
@@ -93,43 +92,6 @@ export function Code({ busy, onSend }: SendProps) {
       >
         Envoyer au tuteur
       </button>
-    </section>
-  );
-}
-
-export function Pdfs({
-  files,
-  onAdd,
-}: {
-  files: Pdf[];
-  onAdd: (f: Pdf) => void;
-}) {
-  const [url, setUrl] = useState(files[0]?.url);
-  return (
-    <section className="panel">
-      <input
-        type="file"
-        accept="application/pdf"
-        onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (!f) return;
-          const pdf = { name: f.name, url: URL.createObjectURL(f) };
-          onAdd(pdf);
-          setUrl(pdf.url);
-        }}
-      />
-      <div>
-        {files.map((f) => (
-          <button key={f.url} onClick={() => setUrl(f.url)}>
-            {f.name}
-          </button>
-        ))}
-      </div>
-      {url ? (
-        <iframe title="PDF" src={url} />
-      ) : (
-        <p>Ajoute un PDF pour cette matière.</p>
-      )}
     </section>
   );
 }

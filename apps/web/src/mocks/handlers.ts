@@ -1,5 +1,6 @@
 // Faux backend. Le mot de passe « mauvais » simule un refus de connexion.
 import { http, HttpResponse } from "msw";
+import { documentHandlers } from "./documents";
 
 const SESSION = "mock-session";
 const TOKEN = "jeton-de-demo";
@@ -12,6 +13,7 @@ function signIn(email: string) {
 }
 
 export const handlers = [
+  ...documentHandlers,
   http.get("*/api/v1/me", () => {
     document.cookie = `csrftoken=${TOKEN}; path=/; SameSite=Lax`;
     const email = localStorage.getItem(SESSION);

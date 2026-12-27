@@ -3,15 +3,15 @@ import {
   Conversation,
   Message,
   MODELS,
-  Pdf,
   Subject,
   TAGS,
 } from "../api/types";
 import { initialSubjects, newConv } from "../api/data";
 import { askTutor, summarize } from "../api/client";
 import Sidebar from "../components/Sidebar";
+import DocumentsPanel from "../features/documents/DocumentsPanel";
 import Chat from "../features/chat/Chat";
-import { Code, Pdfs, Live } from "../components/Panels";
+import { Code, Live } from "../components/Panels";
 
 const KEY = "tuteur-v2";
 const load = (): Subject[] => {
@@ -30,7 +30,6 @@ export default function App() {
   );
   const [model, setModel] = useState(MODELS[0].id);
   const [panels, setPanels] = useState<Record<string, string>>({});
-  const [pdfs, setPdfs] = useState<Record<string, Pdf[]>>({});
   const [pending, setPending] = useState<string[]>([]);
 
   useEffect(
@@ -206,18 +205,7 @@ export default function App() {
             {panel === "Code" && (
               <Code key={`code-${conv.id}`} busy={busy} onSend={send} />
             )}
-            {panel === "PDF" && (
-              <Pdfs
-                key={subject.id}
-                files={pdfs[subject.id] ?? []}
-                onAdd={(f) =>
-                  setPdfs((p) => ({
-                    ...p,
-                    [subject.id]: [...(p[subject.id] ?? []), f],
-                  }))
-                }
-              />
-            )}
+            {panel === "PDF" && <DocumentsPanel key={subject.id} subjectId={subject.id} />}
             {panel === "Live" && <Live busy={busy} onSend={send} />}
           </div>
         </main>

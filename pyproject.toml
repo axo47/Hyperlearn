@@ -1,0 +1,44 @@
+[project]
+name = "hyperlearn"
+version = "0.1.0"
+description = "Outils d'évaluation pour un professeur virtuel qui explique, dessine et pose des questions en direct"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "anyio>=4",
+  "huggingface-hub>=1",
+  "inspect-ai>=0.3.298",
+]
+
+[project.scripts]
+hyperlearn = "hyperlearn.cli:main"
+
+# Inspect découvre automatiquement nos fournisseurs de modèles et nos tâches.
+[project.entry-points.inspect_ai]
+hyperlearn = "hyperlearn._registry"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.14"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hyperlearn"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC"]
+ignore = ["ASYNC109"] # `timeout` est converti en anyio.fail_after
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603"]

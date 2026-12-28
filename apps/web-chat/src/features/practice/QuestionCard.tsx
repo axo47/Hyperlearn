@@ -26,10 +26,13 @@ export function QuestionCard({ question, helps, onNext }: Props) {
       <fieldset disabled={checked}>
         <legend>{question.prompt}</legend>
         {question.choices ? (
-          question.choices.map((choice) => (
-            <label key={choice}>
+          question.choices.map((choice, i) => (
+            <label key={choice} className={`Choice${
+              !checked ? "" : choice === question.answer ? " is-right" : choice === answer ? " is-wrong" : ""}`}>
               <input type="radio" name={question.id} checked={answer === choice}
-                onChange={() => setAnswer(choice)} /> {choice}
+                onChange={() => setAnswer(choice)} />
+              <span className="Choice-letter" aria-hidden="true">{"ABCDEF"[i]}</span>
+              {choice}
             </label>
           ))
         ) : (

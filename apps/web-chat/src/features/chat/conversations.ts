@@ -2,6 +2,8 @@
 
 export type Message = { id: string; author: "student" | "tutor"; text: string;
   files?: Attachment[];
+  /** The page of the notes that the tutor cites. */
+  source?: { name: string; page: number };
   /** The thread under a question. */
   replies?: Message[];
 };

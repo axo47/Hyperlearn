@@ -69,6 +69,7 @@ export const en = {
   study: {
     chat: "Chat",
     board: "Whiteboard",
+    quiz: "Quiz",
     code: "Code",
     tools: "Subject tools",
     attach: "Attach a file",
@@ -79,6 +80,9 @@ export const en = {
   },
 
   chat: {
+    cut: "The answer was cut off.",
+    retry: "Try again",
+    source: (name: string, page: number) => `Source: ${name}, page ${page}`,
     greeting: (name: string) => `What are we learning, ${name}?`,
     placeholder: "Ask your question",
     send: "Send",

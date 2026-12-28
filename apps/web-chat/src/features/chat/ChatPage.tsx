@@ -43,6 +43,7 @@ export function ChatPage({ account, conversations, tutor }: Props) {
           conversation={conversation}
           isThinking={isThinking}
           isThreadThinking={tutor.isThinking}
+          tutor={tutor}
           onReply={(parentId, reply) => void tutor.ask(conversation, reply, undefined, parentId)}
           onSend={(question, files) => {
             void tutor.ask(conversation, question, files);
@@ -57,6 +58,16 @@ export function ChatPage({ account, conversations, tutor }: Props) {
         {isThinking ? text.chat.thinking : !conversations.isSaved && text.chat.notSaved}
       </p>
     </main>
+  );
+}
+
+function Retry({ retry }: { retry: (() => void) | undefined }) {
+  const text = useText();
+  if (!retry) return null;
+  return (
+    <p className="Message-retry" role="alert">
+      {text.chat.cut} <button type="button" onClick={retry}>{text.chat.retry}</button>
+    </p>
   );
 }
 
@@ -101,6 +112,7 @@ type ExistingProps = {
   onSend: (question: string, files?: Attachment[]) => void;
   isThreadThinking: (questionId: string) => boolean;
   onReply: (parentId: string, text: string) => void;
+  tutor: Tutor;
 } & WithBox;
 
 function ExistingConversation({
@@ -111,6 +123,7 @@ function ExistingConversation({
   box,
   isThreadThinking,
   onReply,
+  tutor,
 }: ExistingProps) {
   const text = useText();
   const { scrollerRef, contentRef, follow } = useFollowNewMessages();
@@ -131,9 +144,16 @@ function ExistingConversation({
                     onReply={(reply) => onReply(message.id, reply)}
                   />
                 )}
+                <Retry retry={tutor.retryOf(message.id)} />
               </div>
             ))}
           </div>
+          {tutor.draftOf(conversation.id) && (
+            <div className="Message Message-tutor">
+              <p className="Message-text">{tutor.draftOf(conversation.id)}</p>
+            </div>
+          )}
+          <Retry retry={tutor.retryOf(conversation.id)} />
           {isThinking && (
             <p className="ChatPage-thinking" aria-hidden="true">
               {text.chat.thinking}

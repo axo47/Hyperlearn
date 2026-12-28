@@ -15,6 +15,9 @@ export function Message({ message }: { message: MessageData }) {
       {/* The bubble already shows it to the eye. */}
       <span className="visually-hidden">{text.chat[message.author]}</span>
       {message.text && <p className="Message-text">{message.text}</p>}
+      {message.source && (
+        <p className="Message-source">{text.chat.source(message.source.name, message.source.page)}</p>
+      )}
       {message.files?.map((file) => (
         <a key={file.id} className="Message-file" href={urlOf(file.id)} target="_blank" rel="noreferrer">
           {file.name}

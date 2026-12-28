@@ -9,6 +9,7 @@ import { useTutor } from "../features/chat/useTutor";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { useLanguage, useText } from "../text/useText";
 import { Shell } from "./Shell";
+import { QuizPage } from "../features/practice/QuizPage";
 import { ToolRoute } from "../features/tools/ToolRoute";
 import { CodePage, LessonPage } from "../features/tools/ToolPages";
 
@@ -78,6 +79,7 @@ function SignedIn({ account }: { account: Account }) {
         <Route path="/" element={chat} />
         <Route path="/c/:id" element={chat} />
         <Route path="/settings" element={<SettingsPage account={account} />} />
+        <Route path="/quiz" element={<ToolRoute subjects={conversations.subjects}><QuizPage /></ToolRoute>} />
         <Route path="/tableau" element={<ToolRoute subjects={conversations.subjects}><LessonPage /></ToolRoute>} />
         <Route path="/code" element={<ToolRoute subjects={conversations.subjects}><CodePage /></ToolRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -69,6 +69,7 @@ export const fr: Text = {
   study: {
     chat: "Discussion",
     board: "Tableau blanc",
+    quiz: "Quiz",
     code: "Code",
     tools: "Outils de la matière",
     attach: "Joindre un fichier",
@@ -79,6 +80,9 @@ export const fr: Text = {
   },
 
   chat: {
+    cut: "La réponse a été coupée.",
+    retry: "Réessayer",
+    source: (name: string, page: number) => `Source : ${name}, page ${page}`,
     greeting: (name: string) => `Qu’est-ce qu’on apprend, ${name}\u00a0?`,
     placeholder: "Pose ta question",
     send: "Envoyer",

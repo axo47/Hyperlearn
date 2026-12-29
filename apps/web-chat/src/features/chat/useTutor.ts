@@ -22,7 +22,7 @@ export function useTutor({ addMessage }: Conversations): Tutor {
   async function ask({ id }: Conversation, question: string, files?: Attachment[], parentId?: string) {
     addMessage(id, { ...newMessage("student", question), ...(files && { files }) }, parentId);
     const asked = question || (files ?? []).map((f) => f.name).join(", ");
-    // Simulé : le vrai tuteur dira quelle page il a lue.
+    // Simulated: the real tutor will say which page it read.
     const source = files?.[0] && { name: files[0].name, page: 1 };
     await answer(id, parentId, asked, source);
   }

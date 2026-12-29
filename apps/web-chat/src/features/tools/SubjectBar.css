@@ -1,0 +1,14 @@
+.SubjectBar { flex: none; padding: 10px 52px; border-bottom: 1px solid var(--line); container-type: inline-size; }
+.SubjectBar-tabs { display: flex; justify-content: center; gap: 4px; }
+.SubjectBar a { display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; white-space: nowrap; font-size: 0.9rem; transition: background 0.15s, color 0.15s; }
+.SubjectBar a:hover { background: var(--raised); color: var(--ink); }
+.SubjectBar a[aria-current] { background: var(--marker); color: var(--ink); }
+
+/* On a phone, only the left side needs room, for the button that opens the menu. Same width as in Shell.tsx. */
+@media (max-width: 759.98px) { .SubjectBar { padding-right: 8px; } }
+
+/* When the labels no longer fit in one row: four equal tabs, each icon above its label. */
+@container (max-width: 30rem) {
+  .SubjectBar-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+  .SubjectBar a { flex-direction: column; justify-content: flex-start; gap: 2px; padding: 6px 2px; border-radius: var(--radius); font-size: 0.72rem; line-height: 1.25; text-align: center; white-space: normal; }
+}

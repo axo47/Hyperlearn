@@ -1,15 +1,15 @@
 import { expect, test } from "vitest";
 import { createPlayer, PlayerState } from "./player";
 
-const tick = () => new Promise((r) => setTimeout(r));
+const tick = () => new Promise((resolve) => setTimeout(resolve));
 
-test("attend la voix et le dessin, puis s’arrête à la question", async () => {
+test("waits for the voice and the drawing, then stops at the question", async () => {
   const voices: (() => void)[] = [];
   let state: PlayerState = { index: -1, playing: false };
   const player = createPlayer(
     [{ say: "a" }, { say: "b", ask: { expected: "0", hint: "" } }, { say: "c" }],
-    { say: () => new Promise<void>((r) => voices.push(r)), draw: async () => {}, stop: () => {} },
-    (s) => (state = s),
+    { say: () => new Promise<void>((resolve) => voices.push(resolve)), draw: async () => {}, stop: () => {} },
+    (newState) => (state = newState),
   );
   player.play();
   await tick();
@@ -22,17 +22,17 @@ test("attend la voix et le dessin, puis s’arrête à la question", async () =>
   expect(state).toEqual({ index: 1, playing: false });
 });
 
-test("pause bloque l’avancement", async () => {
-  let done = () => {};
+test("pausing stops the lesson from advancing", async () => {
+  let finishVoice = () => {};
   let state: PlayerState = { index: -1, playing: false };
   const player = createPlayer(
     [{ say: "a" }, { say: "b" }],
-    { say: () => new Promise<void>((r) => (done = r)), draw: async () => {}, stop: () => {} },
-    (s) => (state = s),
+    { say: () => new Promise<void>((resolve) => (finishVoice = resolve)), draw: async () => {}, stop: () => {} },
+    (newState) => (state = newState),
   );
   player.play();
   player.pause();
-  done();
+  finishVoice();
   await tick();
   expect(state).toEqual({ index: 0, playing: false });
 });

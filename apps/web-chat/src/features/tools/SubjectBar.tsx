@@ -1,7 +1,7 @@
 import { Code2, ListChecks, MessageCircle, Presentation } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useText } from "../../text/useText";
-import "./tools.css";
+import "./SubjectBar.css";
 
 export function SubjectBar({ subjectId }: { subjectId: string }) {
   const text = useText();
@@ -14,16 +14,18 @@ export function SubjectBar({ subjectId }: { subjectId: string }) {
   ];
   return (
     <nav className="SubjectBar" aria-label={text.study.tools}>
-      {tabs.map(({ path, label, Icon }) => (
-        <Link
-          key={path}
-          to={`${path}?subject=${subjectId}`}
-          aria-current={pathname === path || (path === "/" && pathname.startsWith("/c/")) ? "page" : undefined}
-        >
-          <Icon size={16} />
-          {label}
-        </Link>
-      ))}
+      <div className="SubjectBar-tabs">
+        {tabs.map(({ path, label, Icon }) => (
+          <Link
+            key={path}
+            to={`${path}?subject=${subjectId}`}
+            aria-current={pathname === path || (path === "/" && pathname.startsWith("/c/")) ? "page" : undefined}
+          >
+            <Icon size={16} />
+            {label}
+          </Link>
+        ))}
+      </div>
     </nav>
   );
 }

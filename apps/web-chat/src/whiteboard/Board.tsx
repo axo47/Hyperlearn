@@ -1,56 +1,88 @@
 import type { ReactElement } from "react";
+import { useText } from "../text/useText";
+import "./Board.css";
 import type { DrawAction } from "./types";
 
-const ZONES = { top: { x: 20, y: 10, w: 360, h: 50 }, left: { x: 40, y: 70, w: 320, h: 180 },
-  bottom: { x: 20, y: 260, w: 360, h: 35 } };
-// Liste fermée : jamais d’eval sur une formule venant de l’IA.
+/** The areas of the board, in the units of the SVG's viewBox. */
+const ZONES = {
+  top: { x: 20, y: 10, width: 360, height: 50 },
+  left: { x: 40, y: 70, width: 320, height: 180 },
+  bottom: { x: 20, y: 260, width: 360, height: 35 },
+};
+// Closed list: never `eval` a formula that comes from the AI.
 const FUNCTIONS: Record<string, (x: number) => number> = { "x^2": (x) => x * x };
-type Axes = Extract<DrawAction, { type: "axes" }>;
+const CURVE_SEGMENTS = 40;
+const SLOPE_STEP = 1e-4;
 
-function scale(a: Axes) {
-  const z = ZONES[a.zone];
+type AxesAction = Extract<DrawAction, { type: "axes" }>;
+
+/** Converts graph coordinates into board coordinates. */
+function createScale(axes: AxesAction) {
+  const zone = ZONES[axes.zone];
+  const [minX, maxX] = axes.x;
+  const [minY, maxY] = axes.y;
   return {
-    x: (v: number) => z.x + ((v - a.x[0]) / (a.x[1] - a.x[0])) * z.w,
-    y: (v: number) => z.y + z.h - ((v - a.y[0]) / (a.y[1] - a.y[0])) * z.h,
+    toBoardX: (x: number) => zone.x + ((x - minX) / (maxX - minX)) * zone.width,
+    toBoardY: (y: number) => zone.y + zone.height - ((y - minY) / (maxY - minY)) * zone.height,
   };
 }
 
-function shape(a: DrawAction, all: DrawAction[]): ReactElement | null {
-  const find = (id: string) => all.find((o) => o.id === id);
-  if (a.type === "text" || a.type === "formula") {
-    const z = ZONES[a.zone];
-    return <text x={z.x + z.w / 2} y={z.y + z.h / 2} textAnchor="middle"
-      className={a.type}>{a.value}</text>;
+function renderShape(action: DrawAction, allActions: DrawAction[]): ReactElement | null {
+  const findAction = (id: string) => allActions.find((other) => other.id === id);
+
+  if (action.type === "text" || action.type === "formula") {
+    const zone = ZONES[action.zone];
+    return (
+      <text x={zone.x + zone.width / 2} y={zone.y + zone.height / 2} textAnchor="middle" className={action.type}>
+        {action.value}
+      </text>
+    );
   }
-  if (a.type === "axes") {
-    const s = scale(a);
-    return <path pathLength={1} d={`M${s.x(a.x[0])} ${s.y(0)}H${s.x(a.x[1])}M${s.x(0)} ${s.y(a.y[0])}V${s.y(a.y[1])}`} />;
+  if (action.type === "axes") {
+    const { toBoardX, toBoardY } = createScale(action);
+    const horizontal = `M${toBoardX(action.x[0])} ${toBoardY(0)}H${toBoardX(action.x[1])}`;
+    const vertical = `M${toBoardX(0)} ${toBoardY(action.y[0])}V${toBoardY(action.y[1])}`;
+    return <path pathLength={1} d={horizontal + vertical} />;
   }
-  if (a.type === "highlight") {
-    const target = find(a.target);
-    return target ? <g className="mark">{shape(target, all)}</g> : null;
+  if (action.type === "highlight") {
+    const target = findAction(action.target);
+    return target ? <g className="mark">{renderShape(target, allActions)}</g> : null;
   }
-  const plot = a.type === "plot" ? a : find(a.of);
+
+  // What is left is a curve: a plot, or the tangent of a plot.
+  const plot = action.type === "plot" ? action : findAction(action.of);
   if (plot?.type !== "plot") return null;
-  const axes = find(plot.on);
-  const f = FUNCTIONS[plot.expr];
-  if (axes?.type !== "axes" || !f) return null;
-  const s = scale(axes);
-  let xs = Array.from({ length: 41 }, (_, i) => axes.x[0] + (i * (axes.x[1] - axes.x[0])) / 40);
-  let g = f;
-  if (a.type === "tangent") {
-    const slope = (f(a.at + 1e-4) - f(a.at - 1e-4)) / 2e-4;
-    g = (x) => f(a.at) + slope * (x - a.at);
-    xs = [a.at - 1, a.at + 1];
+  const axes = findAction(plot.on);
+  const plottedFunction = FUNCTIONS[plot.expr];
+  if (axes?.type !== "axes" || !plottedFunction) return null;
+
+  const [minX, maxX] = axes.x;
+  let xValues = Array.from(
+    { length: CURVE_SEGMENTS + 1 },
+    (_, index) => minX + (index * (maxX - minX)) / CURVE_SEGMENTS,
+  );
+  let curve = plottedFunction;
+  if (action.type === "tangent") {
+    const slope =
+      (plottedFunction(action.at + SLOPE_STEP) - plottedFunction(action.at - SLOPE_STEP)) / (2 * SLOPE_STEP);
+    curve = (x) => plottedFunction(action.at) + slope * (x - action.at);
+    xValues = [action.at - 1, action.at + 1];
   }
-  return <path pathLength={1} className={a.type}
-    d={xs.map((x, i) => `${i ? "L" : "M"}${s.x(x)} ${s.y(g(x))}`).join("")} />;
+
+  const { toBoardX, toBoardY } = createScale(axes);
+  const pathData = xValues
+    .map((x, index) => `${index === 0 ? "M" : "L"}${toBoardX(x)} ${toBoardY(curve(x))}`)
+    .join("");
+  return <path pathLength={1} className={action.type} d={pathData} />;
 }
 
 export default function Board({ actions }: { actions: DrawAction[] }) {
+  const text = useText();
   return (
-    <svg className="board" viewBox="0 0 400 300" role="img" aria-label="Tableau blanc">
-      {actions.map((a) => <g key={a.id}>{shape(a, actions)}</g>)}
+    <svg className="Board" viewBox="0 0 400 300" role="img" aria-label={text.lesson.board}>
+      {actions.map((action) => (
+        <g key={action.id}>{renderShape(action, actions)}</g>
+      ))}
     </svg>
   );
 }

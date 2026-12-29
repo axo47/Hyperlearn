@@ -12,7 +12,7 @@ export async function askTutor(question: string, onPartial?: (text: string) => v
   for (let count = 1; count <= words.length; count++) {
     onPartial?.(words.slice(0, count).join(" "));
     await new Promise((resolve) => setTimeout(resolve, WORD_MS));
-    // Pour essayer « Réessayer » : une question avec « /erreur » est coupée la première fois.
+    // To try “Try again”: a question with “/erreur” is cut off the first time.
     if (count === 3 && question.includes("/erreur") && !failedOnce.has(question)) {
       failedOnce.add(question);
       throw new Error("connection lost");

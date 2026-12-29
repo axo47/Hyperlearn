@@ -1,36 +1,48 @@
-// Sans React. Une étape finit quand la voix ET le dessin ont fini.
+// No React here. A step ends once both the voice AND the drawing are done.
 import type { Step } from "./types";
 
 export type PlayerState = { index: number; playing: boolean };
-type Deps = { say: (s: Step) => Promise<void>; draw: (s: Step) => Promise<void>; stop: () => void };
+type PlayerDependencies = {
+  say: (step: Step) => Promise<void>;
+  draw: (step: Step) => Promise<void>;
+  stop: () => void;
+};
 
-export function createPlayer(steps: Step[], deps: Deps, onChange: (s: PlayerState) => void) {
-  let index = -1, playing = false, finished = true, run = 0;
-  const emit = () => onChange({ index, playing });
+export function createPlayer(
+  steps: Step[],
+  dependencies: PlayerDependencies,
+  onChange: (state: PlayerState) => void,
+) {
+  let index = -1;
+  let playing = false;
+  let stepFinished = true;
+  /** Goes up on each play or pause, so that an older playback knows it must stop. */
+  let latestRun = 0;
+  const notify = () => onChange({ index, playing });
 
   async function play() {
     if (playing) return;
-    const mine = ++run;
+    const currentRun = ++latestRun;
     playing = true;
-    if (finished) index = index >= steps.length - 1 ? 0 : index + 1;
-    while (mine === run) {
-      finished = false;
-      emit();
-      await Promise.all([deps.say(steps[index]!), deps.draw(steps[index]!)]);
-      if (mine !== run) return;
-      finished = true;
+    if (stepFinished) index = index >= steps.length - 1 ? 0 : index + 1;
+    while (currentRun === latestRun) {
+      stepFinished = false;
+      notify();
+      await Promise.all([dependencies.say(steps[index]!), dependencies.draw(steps[index]!)]);
+      if (currentRun !== latestRun) return;
+      stepFinished = true;
       if (steps[index]!.ask || index === steps.length - 1) break;
       index++;
     }
     playing = false;
-    emit();
+    notify();
   }
 
   function pause() {
-    run++;
+    latestRun++;
     playing = false;
-    deps.stop();
-    emit();
+    dependencies.stop();
+    notify();
   }
 
   return { play, pause };

@@ -11,7 +11,8 @@ import { useLanguage, useText } from "../text/useText";
 import { Shell } from "./Shell";
 import { QuizPage } from "../features/practice/QuizPage";
 import { ToolRoute } from "../features/tools/ToolRoute";
-import { CodePage, LessonPage } from "../features/tools/ToolPages";
+import { CodePage } from "../features/tools/CodePage";
+import { LessonPage } from "../features/tools/LessonPage";
 
 export function App() {
   const text = useText();

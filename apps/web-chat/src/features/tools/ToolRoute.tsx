@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import type { Subject } from "../chat/conversations";
 import { SubjectBar } from "./SubjectBar";
+import "./ToolPage.css";
 
 /** The tools only exist inside a subject. */
 export function ToolRoute({ subjects, children }: { subjects: Subject[]; children: ReactNode }) {

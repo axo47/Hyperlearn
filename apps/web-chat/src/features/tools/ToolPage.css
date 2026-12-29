@@ -1,0 +1,5 @@
+.ToolPage { display: flex; flex: 1; flex-direction: column; min-width: 0; height: 100dvh; }
+.ToolPage-content { display: flex; flex: 1; flex-direction: column; gap: 14px; width: min(var(--column), 100% - 32px); min-height: 0; margin: 0 auto; padding: 24px 0; overflow-y: auto; }
+.ToolPage-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.ToolPage-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.ToolPage-chip:hover, .ToolPage-chip:focus-within { border-color: var(--action); }

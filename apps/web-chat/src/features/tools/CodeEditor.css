@@ -1,0 +1,5 @@
+.CodeEditor-languages { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--raised); }
+.CodeEditor-languages button { padding: 6px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); transition: background 0.15s, color 0.15s; }
+.CodeEditor-languages button[aria-pressed="true"]:enabled { background: var(--action); color: var(--on-action); font-weight: 600; }
+.CodeEditor textarea { flex: 1; min-height: 260px; padding: 16px; resize: none; background: var(--raised); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); font: 14px/1.6 ui-monospace, Consolas, monospace; white-space: pre; }
+.CodeEditor textarea:focus-visible { border-color: var(--action); outline: none; }

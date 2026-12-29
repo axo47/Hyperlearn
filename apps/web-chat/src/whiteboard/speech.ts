@@ -1,14 +1,18 @@
-export function createSpeaker() {
-  let voice = false;
+export function createSpeaker(locale: string) {
+  let voiceEnabled = false;
   return {
-    setVoice: (on: boolean) => { voice = on; },
+    setVoice: (enabled: boolean) => {
+      voiceEnabled = enabled;
+    },
     stop: () => window.speechSynthesis?.cancel(),
-    say: ({ say }: { say: string }) => new Promise<void>((resolve) => {
-      if (!voice) return void setTimeout(resolve, say.length * 60);
-      const u = new SpeechSynthesisUtterance(say);
-      u.lang = "fr-CA";
-      u.onend = u.onerror = () => resolve();
-      speechSynthesis.speak(u);
-    }),
+    say: ({ say: sentence }: { say: string }) =>
+      new Promise<void>((resolve) => {
+        // Without the voice, wait about as long as it takes to read the sentence.
+        if (!voiceEnabled) return void setTimeout(resolve, sentence.length * 60);
+        const utterance = new SpeechSynthesisUtterance(sentence);
+        utterance.lang = locale;
+        utterance.onend = utterance.onerror = () => resolve();
+        speechSynthesis.speak(utterance);
+      }),
   };
 }

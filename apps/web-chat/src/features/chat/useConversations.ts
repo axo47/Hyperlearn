@@ -70,11 +70,16 @@ function actionsOn(store: Store): Omit<Conversations, "subjects" | "conversation
         conversations: kept.conversations.filter((conversation) => conversation.id !== id),
       })),
 
-    addMessage: (conversationId, message) =>
+    addMessage: (conversationId, message, parentId) =>
       store.change((kept) => {
         const conversation = kept.conversations.find(({ id }) => id === conversationId);
         if (!conversation) return kept;
-        const updated = { ...conversation, messages: [...conversation.messages, message] };
+        const messages = parentId
+          ? conversation.messages.map((one) =>
+              one.id === parentId ? { ...one, replies: [...(one.replies ?? []), message] } : one,
+            )
+          : [...conversation.messages, message];
+        const updated = { ...conversation, messages };
         const others = kept.conversations.filter((other) => other !== conversation);
         return { ...kept, conversations: [updated, ...others] };
       }),

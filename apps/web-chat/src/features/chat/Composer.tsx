@@ -1,7 +1,9 @@
-import { ArrowUp, Mic, Square } from "lucide-react";
+import { ArrowUp, Mic, Plus, Square, X } from "lucide-react";
 import { type KeyboardEvent, type Ref, useLayoutEffect, useRef, useState } from "react";
 import { useText } from "../../text/useText";
+import { attach } from "./attachments";
 import "./Composer.css";
+import type { Attachment } from "./conversations";
 import { DictationLine } from "./DictationLine";
 import { type LanguageChoice, useDictation } from "./useDictation";
 
@@ -15,18 +17,20 @@ export type BoxProps = {
 
 type Props = BoxProps & {
   isThinking: boolean;
-  onSend: (question: string) => void;
+  onSend: (question: string, files?: Attachment[]) => void;
 };
 
 export function Composer({ isThinking, onSend, ref, focusField, dictationLanguage }: Props) {
   const text = useText();
   const [draft, setDraft] = useState("");
+  const [files, setFiles] = useState<Attachment[]>([]);
+  const picker = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const dictation = useDictation(box, setDraft, dictationLanguage);
   const { status, isOn } = dictation;
   const isIdle = status === "idle";
   const question = draft.trim();
-  const canSend = question !== "" && !isThinking;
+  const canSend = (question !== "" || files.length > 0) && !isThinking;
 
   // The last words stay in view when there are more than the field can show.
   useLayoutEffect(() => {
@@ -41,7 +45,9 @@ export function Composer({ isThinking, onSend, ref, focusField, dictationLanguag
     // Its last error is not about this question.
     dictation.drop();
     setDraft("");
-    onSend(question);
+    if (files.length === 0) return onSend(question);
+    setFiles([]);
+    onSend(question, files);
   }
 
   function handleKey(event: KeyboardEvent) {
@@ -61,6 +67,26 @@ export function Composer({ isThinking, onSend, ref, focusField, dictationLanguag
           send();
         }}
       >
+        <button
+          type="button"
+          className="icon Composer-button"
+          aria-label={text.study.attach}
+          onClick={() => picker.current?.click()}
+        >
+          <Plus size={20} />
+        </button>
+        <input
+          ref={picker}
+          type="file"
+          multiple
+          hidden
+          onChange={(event) => {
+            const chosen = [...(event.target.files ?? [])].map(attach);
+            setFiles((before) => [...before, ...chosen]);
+            event.target.value = "";
+            focusField();
+          }}
+        />
         <div className="Composer-grow" data-draft={draft}>
           <textarea
             ref={ref}
@@ -103,6 +129,23 @@ export function Composer({ isThinking, onSend, ref, focusField, dictationLanguag
           <ArrowUp size={20} />
         </button>
       </form>
+      {files.length > 0 && (
+        <ul className="Composer-files">
+          {files.map((file) => (
+            <li key={file.id}>
+              {file.name}
+              <button
+                type="button"
+                className="icon"
+                aria-label={`${text.study.removeFile} ${file.name}`}
+                onClick={() => setFiles((all) => all.filter((one) => one !== file))}
+              >
+                <X size={14} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <DictationLine dictation={dictation} focusField={focusField} />
     </div>
   );

@@ -104,3 +104,6 @@
   color: var(--action);
   text-decoration: underline;
 }
+
+.Composer-files { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.4rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.Composer-files li { display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.3rem 0.2rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--raised); font-size: 0.85rem; overflow-wrap: anywhere; }

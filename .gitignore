@@ -1,3 +1,11 @@
+# Dépendances
+node_modules/
+
+# Build
+dist/
+*.tsbuildinfo
+
+# Secrets (on garde l'exemple)
 # Python
 .venv/
 __pycache__/
@@ -19,4 +27,12 @@ reports/
 .env.*
 !.env.example
 
+# Logs
+*.log
+
+# Système et éditeur
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
 .DS_Store

@@ -1,6 +1,14 @@
 /** What a student keeps: subjects, and conversations inside or outside them. */
 
-export type Message = { id: string; author: "student" | "tutor"; text: string };
+export type Message = { id: string; author: "student" | "tutor"; text: string;
+  files?: Attachment[];
+  /** The page of the notes that the tutor cites. */
+  source?: { name: string; page: number };
+  /** The thread under a question. */
+  replies?: Message[];
+};
+
+export type Attachment = { id: string; name: string };
 
 export type Subject = { id: string; name: string; color: string };
 
@@ -27,5 +35,5 @@ export type Conversations = {
   renameConversation: (id: string, title: string) => void;
   removeConversation: (id: string) => void;
   /** Does nothing if the conversation was removed meanwhile. */
-  addMessage: (conversationId: string, message: Message) => void;
+  addMessage: (conversationId: string, message: Message, parentId?: string) => void;
 };

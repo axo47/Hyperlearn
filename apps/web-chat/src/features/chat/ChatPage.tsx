@@ -3,8 +3,10 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from "reac
 import type { Account } from "../../api/auth";
 import { type Language, useText } from "../../text/useText";
 import "./ChatPage.css";
+import { SubjectBar } from "../tools/SubjectBar";
+import { Thread } from "./Thread";
 import { type BoxProps, Composer } from "./Composer";
-import type { Conversation, Conversations } from "./conversations";
+import type { Attachment, Conversation, Conversations } from "./conversations";
 import { Message } from "./Message";
 import type { Tutor } from "./useTutor";
 
@@ -19,9 +21,13 @@ export function ChatPage({ account, conversations, tutor }: Props) {
   const dictationLanguage = useState<Language | null>(null);
   const box = { ref: field.ref, focusField: field.focus, dictationLanguage };
   const conversation = conversations.conversations.find((one) => one.id === id);
+  const [search] = useSearchParams();
+  const subjectId = id === undefined ? search.get("subject") : conversation?.subjectId;
+  const subject = conversations.subjects.find((one) => one.id === subjectId);
   const isThinking = conversation !== undefined && tutor.isThinking(conversation.id);
   return (
     <main className="ChatPage">
+      {subject && <SubjectBar subjectId={subject.id} />}
       {id === undefined ? (
         <NewConversation account={account} conversations={conversations} tutor={tutor} box={box} />
       ) : conversation === undefined ? (
@@ -36,8 +42,11 @@ export function ChatPage({ account, conversations, tutor }: Props) {
           key={id}
           conversation={conversation}
           isThinking={isThinking}
-          onSend={(question) => {
-            void tutor.ask(conversation, question);
+          isThreadThinking={tutor.isThinking}
+          tutor={tutor}
+          onReply={(parentId, reply) => void tutor.ask(conversation, reply, undefined, parentId)}
+          onSend={(question, files) => {
+            void tutor.ask(conversation, question, files);
             // The send button had it, and is now disabled.
             field.focus();
           }}
@@ -52,6 +61,16 @@ export function ChatPage({ account, conversations, tutor }: Props) {
   );
 }
 
+function Retry({ retry }: { retry: (() => void) | undefined }) {
+  const text = useText();
+  if (!retry) return null;
+  return (
+    <p className="Message-retry" role="alert">
+      {text.chat.cut} <button type="button" onClick={retry}>{text.chat.retry}</button>
+    </p>
+  );
+}
+
 type WithBox = { box: BoxProps };
 
 function NewConversation({ account, conversations, tutor, box }: Props & WithBox) {
@@ -60,9 +79,10 @@ function NewConversation({ account, conversations, tutor, box }: Props & WithBox
   const [search] = useSearchParams();
   const subject = conversations.subjects.find((one) => one.id === search.get("subject"));
 
-  function start(question: string) {
-    const conversation = conversations.addConversation(question, subject?.id ?? null);
-    void tutor.ask(conversation, question);
+  function start(question: string, files?: Attachment[]) {
+    const title = question || (files?.[0]?.name ?? "");
+    const conversation = conversations.addConversation(title, subject?.id ?? null);
+    void tutor.ask(conversation, question, files);
     navigate(`/c/${conversation.id}`);
   }
 
@@ -89,7 +109,10 @@ type ExistingProps = {
   conversation: Conversation;
   isThinking: boolean;
   isSaved: boolean;
-  onSend: (question: string) => void;
+  onSend: (question: string, files?: Attachment[]) => void;
+  isThreadThinking: (questionId: string) => boolean;
+  onReply: (parentId: string, text: string) => void;
+  tutor: Tutor;
 } & WithBox;
 
 function ExistingConversation({
@@ -98,6 +121,9 @@ function ExistingConversation({
   isSaved,
   onSend,
   box,
+  isThreadThinking,
+  onReply,
+  tutor,
 }: ExistingProps) {
   const text = useText();
   const { scrollerRef, contentRef, follow } = useFollowNewMessages();
@@ -109,9 +135,25 @@ function ExistingConversation({
         <div className="ChatPage-messages" ref={contentRef}>
           <div className="ChatPage-list" aria-live="polite" aria-relevant="additions">
             {conversation.messages.map((message) => (
-              <Message key={message.id} message={message} />
+              <div key={message.id}>
+                <Message message={message} />
+                {message.author === "student" && (
+                  <Thread
+                    question={message}
+                    isThinking={isThreadThinking(message.id)}
+                    onReply={(reply) => onReply(message.id, reply)}
+                  />
+                )}
+                <Retry retry={tutor.retryOf(message.id)} />
+              </div>
             ))}
           </div>
+          {tutor.draftOf(conversation.id) && (
+            <div className="Message Message-tutor">
+              <p className="Message-text">{tutor.draftOf(conversation.id)}</p>
+            </div>
+          )}
+          <Retry retry={tutor.retryOf(conversation.id)} />
           {isThinking && (
             <p className="ChatPage-thinking" aria-hidden="true">
               {text.chat.thinking}
@@ -123,9 +165,9 @@ function ExistingConversation({
         <ComposerWithNote
           isThinking={isThinking}
           isSaved={isSaved}
-          onSend={(question) => {
+          onSend={(question, files) => {
             follow();
-            onSend(question);
+            onSend(question, files);
           }}
           box={box}
         />
@@ -137,7 +179,7 @@ function ExistingConversation({
 type ComposerWithNoteProps = {
   isThinking: boolean;
   isSaved: boolean;
-  onSend: (question: string) => void;
+  onSend: (question: string, files?: Attachment[]) => void;
 } & WithBox;
 
 function ComposerWithNote({ isThinking, isSaved, onSend, box }: ComposerWithNoteProps) {

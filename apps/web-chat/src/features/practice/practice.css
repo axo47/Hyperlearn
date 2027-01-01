@@ -1,0 +1,23 @@
+.QuestionCard { display: flex; flex-direction: column; gap: 14px; }
+.QuestionCard fieldset, .Pills { display: flex; flex-direction: column; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.QuestionCard legend { margin-bottom: 16px; font: 600 1.25rem/1.4 var(--display); }
+.Pills legend { margin-bottom: 8px; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.Pills > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.Pills label { position: relative; min-width: 44px; padding: 9px 18px; text-align: center; background: var(--raised); border: 1px solid var(--line); border-radius: var(--round); cursor: pointer; }
+.Pills label:hover { background: var(--hover); }
+.Pills label:has(:checked) { background: var(--action); border-color: var(--action); color: var(--on-action); font-weight: 600; }
+.Pills input, .Choice input { position: absolute; opacity: 0; pointer-events: none; }
+.Choice { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--raised); border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.QuestionCard fieldset:not(:disabled) .Choice:hover { background: var(--hover); }
+.Choice-letter { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--hover); font-size: 0.85rem; font-weight: 700; }
+.Choice:has(:checked) { border-color: var(--action); }
+.Choice:has(:checked) .Choice-letter { background: var(--action); color: var(--on-action); }
+.Choice.is-right { border-color: var(--action); background: color-mix(in srgb, var(--action) 14%, var(--raised)); }
+.Choice.is-wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, var(--raised)); }
+.Choice.is-right::after, .Choice.is-wrong::after { margin-left: auto; content: "✓"; font-weight: 700; }
+.Choice.is-wrong::after { content: "✗"; color: var(--danger); }
+.Pills label:has(:focus-visible), .Choice:has(:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
+.Quiz-step { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.Quiz-progress { width: 100%; height: 6px; accent-color: var(--action); }
+.Quiz button { align-self: flex-start; padding: 10px 18px; }
+.QuestionCard fieldset > input { align-self: stretch; padding: 14px 16px; }
